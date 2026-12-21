@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GaletteCC.Api/GaletteCC.Api.csproj" />
+  <Project Path="GaletteCC.Web/GaletteCC.Web.csproj" Id="9b041ba6-2305-4986-8f16-52be98676c63" />
+</Solution>

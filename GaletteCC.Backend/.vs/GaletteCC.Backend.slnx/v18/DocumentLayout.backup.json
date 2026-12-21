@@ -1,0 +1,112 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.web\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|solutionrelative:galettecc.web\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.web\\pages\\counter.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|solutionrelative:galettecc.web\\pages\\counter.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.web\\pages\\notfound.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|solutionrelative:galettecc.web\\pages\\notfound.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.web\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|solutionrelative:galettecc.web\\wwwroot\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Login.razor",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Pages\\Login.razor",
+              "RelativeDocumentMoniker": "GaletteCC.Web\\Pages\\Login.razor",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Pages\\Login.razor",
+              "RelativeToolTip": "GaletteCC.Web\\Pages\\Login.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T17:55:36.573Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "NotFound.razor",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Pages\\NotFound.razor",
+              "RelativeDocumentMoniker": "GaletteCC.Web\\Pages\\NotFound.razor",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Pages\\NotFound.razor",
+              "RelativeToolTip": "GaletteCC.Web\\Pages\\NotFound.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T17:55:35.858Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Counter.razor",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Pages\\Counter.razor",
+              "RelativeDocumentMoniker": "GaletteCC.Web\\Pages\\Counter.razor",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Pages\\Counter.razor",
+              "RelativeToolTip": "GaletteCC.Web\\Pages\\Counter.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-20T17:55:34.757Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\wwwroot\\index.html",
+              "RelativeDocumentMoniker": "GaletteCC.Web\\wwwroot\\index.html",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\wwwroot\\index.html",
+              "RelativeToolTip": "GaletteCC.Web\\wwwroot\\index.html",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAACIAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-12-20T17:42:54.262Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
