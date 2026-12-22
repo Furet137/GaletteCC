@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "FullSend",
+    "Projects": [
+      {
+        "Path": "GaletteCC.Api\\GaletteCC.Api.csproj",
+        "Action": "Start"
+      },
+      {
+        "Path": "GaletteCC.Web\\GaletteCC.Web.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

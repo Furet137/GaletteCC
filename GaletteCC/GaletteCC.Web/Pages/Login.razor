@@ -1,0 +1,17 @@
+﻿@page "/login"
+
+<PageTitle>Login</PageTitle>
+
+<h1>Login</h1>
+
+<div class="mb-3">
+    <label for="name" class="form-label">Name</label>
+    <input id="name" name="name" type="text" class="form-control @(nameLoginFailed ? "is-invalid" : "")" placeholder="Enter your name" autocomplete="username" @bind="name"/>
+</div>
+
+<div class="mb-3">
+    <label for="password" class="form-label">Password</label>
+    <input id="password" name="password" type="password" class="form-control @(passwordLoginFailed ? "is-invalid" : "")" placeholder="Enter your password" autocomplete="current-password" @bind="password"/>
+</div>
+
+<button class="btn btn-primary" @onclick="LoginClick">Log in</button>

@@ -1,0 +1,209 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\Migrations\\20261222180126_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:GaletteCC.Api\\Migrations\\20261222180126_InitialCreate.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFEFCD41-B1AF-30A1-1696-66CA6188D6A7}|GaletteCC.Api\\GaletteCC.Api.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FFEFCD41-B1AF-30A1-1696-66CA6188D6A7}|GaletteCC.Api\\GaletteCC.Api.csproj|solutionrelative:galettecc.api\\controllers\\authcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFEFCD41-B1AF-30A1-1696-66CA6188D6A7}|GaletteCC.Api\\GaletteCC.Api.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FFEFCD41-B1AF-30A1-1696-66CA6188D6A7}|GaletteCC.Api\\GaletteCC.Api.csproj|solutionrelative:galettecc.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFEFCD41-B1AF-30A1-1696-66CA6188D6A7}|GaletteCC.Api\\GaletteCC.Api.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{FFEFCD41-B1AF-30A1-1696-66CA6188D6A7}|GaletteCC.Api\\GaletteCC.Api.csproj|solutionrelative:galettecc.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.web\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|solutionrelative:galettecc.web\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FFEFCD41-B1AF-30A1-1696-66CA6188D6A7}|GaletteCC.Api\\GaletteCC.Api.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FFEFCD41-B1AF-30A1-1696-66CA6188D6A7}|GaletteCC.Api\\GaletteCC.Api.csproj|solutionrelative:galettecc.api\\services\\authservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.web\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|solutionrelative:galettecc.web\\pages\\login.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.web\\pages\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|solutionrelative:galettecc.web\\pages\\login.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|c:\\prog\\projects\\galetteccproject\\galettecc\\galettecc.backend\\galettecc.web\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{9B041BA6-2305-4986-8F16-52BE98676C63}|GaletteCC.Web\\GaletteCC.Web.csproj|solutionrelative:galettecc.web\\layout\\navmenu.razor||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 9,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "GaletteCC.Web\\Services\\AuthService.cs",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Services\\AuthService.cs",
+              "RelativeToolTip": "GaletteCC.Web\\Services\\AuthService.cs",
+              "ViewState": "AgIAABMAAAAAAAAAAAAcwBEAAAAJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T20:30:34.258Z",
+              "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Login.cs",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Pages\\Login.cs",
+              "RelativeDocumentMoniker": "GaletteCC.Web\\Pages\\Login.cs",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Pages\\Login.cs",
+              "RelativeToolTip": "GaletteCC.Web\\Pages\\Login.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAAAIwBgAAAARAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-21T20:26:13.492Z",
+              "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "Login.razor",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Pages\\Login.razor",
+              "RelativeDocumentMoniker": "GaletteCC.Web\\Pages\\Login.razor",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Pages\\Login.razor",
+              "RelativeToolTip": "GaletteCC.Web\\Pages\\Login.razor",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABAAAABFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-21T19:32:16.878Z",
+              "IsPinned": true,
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{0ad07096-bba9-4900-a651-0598d26f6d24}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "20261222180126_InitialCreate.cs",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\Migrations\\20261222180126_InitialCreate.cs",
+              "RelativeDocumentMoniker": "GaletteCC.Api\\Migrations\\20261222180126_InitialCreate.cs",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\Migrations\\20261222180126_InitialCreate.cs",
+              "RelativeToolTip": "GaletteCC.Api\\Migrations\\20261222180126_InitialCreate.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABUAAAAlAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T18:01:26.885Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%3"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "GaletteCC.Api\\appsettings.json",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\appsettings.json",
+              "RelativeToolTip": "GaletteCC.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-22T17:38:24.548Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\Program.cs",
+              "RelativeDocumentMoniker": "GaletteCC.Api\\Program.cs",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\Program.cs",
+              "RelativeToolTip": "GaletteCC.Api\\Program.cs",
+              "ViewState": "AgIAABUAAAAAAAAAAAAAADIAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T17:36:55.243Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AuthService.cs",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\Services\\AuthService.cs",
+              "RelativeDocumentMoniker": "GaletteCC.Api\\Services\\AuthService.cs",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\Services\\AuthService.cs",
+              "RelativeToolTip": "GaletteCC.Api\\Services\\AuthService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T17:24:49.894Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AuthController.cs",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\Controllers\\AuthController.cs",
+              "RelativeDocumentMoniker": "GaletteCC.Api\\Controllers\\AuthController.cs",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\Controllers\\AuthController.cs",
+              "RelativeToolTip": "GaletteCC.Api\\Controllers\\AuthController.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAgwCAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-22T17:06:23.717Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "NavMenu.razor",
+              "DocumentMoniker": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Layout\\NavMenu.razor",
+              "RelativeDocumentMoniker": "GaletteCC.Web\\Layout\\NavMenu.razor",
+              "ToolTip": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\Layout\\NavMenu.razor",
+              "RelativeToolTip": "GaletteCC.Web\\Layout\\NavMenu.razor",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABwAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-22T16:57:14.292Z",
+              "EditorCaption": "",
+              "OwnerCaption": "%2"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
