@@ -14,7 +14,13 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 
 builder.Services.AddScoped<UserRepository>();
+builder.Services.AddScoped<FoodRepository>();
+builder.Services.AddScoped<EntryRepository>();
+builder.Services.AddScoped<DailyEntriesRepository>();
+builder.Services.AddScoped<JournalRepository>();
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<JournalService>();
+builder.Services.AddScoped<FoodService>();
 
 builder.Services.AddOpenApi();
 

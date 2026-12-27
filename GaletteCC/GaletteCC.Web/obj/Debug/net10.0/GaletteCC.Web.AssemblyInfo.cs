@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("GaletteCC.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4b6e5e4e47603b451f2cfc29df42e6aaea8b1817")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4f5c2625d2a93012a5fe5d6a1f299c947c10d67f")]
 [assembly: System.Reflection.AssemblyProductAttribute("GaletteCC.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("GaletteCC.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

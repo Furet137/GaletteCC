@@ -5,7 +5,7 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
   "mainAssemblyName": "GaletteCC.Web",
   "applicationEnvironment": "Development",
   "resources": {
-    "hash": "sha256-yYY1UU0b/itBgexY1VIWdGzNc/mBRnFbg3rPGTDxjBo=",
+    "hash": "sha256-okiLEqD3UOPqWSEMdcQBCoia4Hxyo73LIHB3VUOBKBk=",
     "jsModuleNative": [
       {
         "name": "dotnet.native.bbiwzaak48.js"
@@ -1242,16 +1242,16 @@ var e=!1;const t=async()=>WebAssembly.validate(new Uint8Array([0,97,115,109,1,0,
       },
       {
         "virtualPath": "GaletteCC.Web.wasm",
-        "name": "GaletteCC.Web.nm8lqiimni.wasm",
-        "hash": "sha256-EV8vQHHuAX/L46v7bUxcXuUnnUhrxJNbxTTAs0+W6aA=",
+        "name": "GaletteCC.Web.5m51l0sg8o.wasm",
+        "hash": "sha256-UzhDocdL8XOsD3VU9FaQKXi4vT0ifllDfLYrwKeXx0A=",
         "cache": "force-cache"
       }
     ],
     "pdb": [
       {
         "virtualPath": "GaletteCC.Web.pdb",
-        "name": "GaletteCC.Web.rm2f8sub2b.pdb",
-        "hash": "sha256-E1MAvYIfTUMKId0sIAQuWtW11UJ5VLCUUDRa6FSJGFs=",
+        "name": "GaletteCC.Web.ve9jtipf4j.pdb",
+        "hash": "sha256-Z8uy/DNnjKxcbdeDLpMsdBDc1I6ZyOZMYkihDg/Hpd8=",
         "cache": "force-cache"
       }
     ],

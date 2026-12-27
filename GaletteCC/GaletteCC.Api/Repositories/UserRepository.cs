@@ -16,6 +16,18 @@ namespace GaletteCC.Api.Repositories
             return user;
         }
 
+        public async Task<User?> GetFullUserById(Guid id)           //loads the user with his favorites, journal, days, entries and their foods
+        {
+            User? user = await db.Users
+                .Include(u => u.Favorites)
+                .Include(u => u.Journal)
+                    .ThenInclude(j => j.DailyEntries)
+                        .ThenInclude(d => d.Entries)
+                            .ThenInclude(e => e.Food)
+                .SingleOrDefaultAsync(u => u.Id == id);
+            return user;
+        }
+
         public async Task<User?> GetUserByName(string name) { User? user = await db.Users.SingleOrDefaultAsync(u => u.Name == name); return user; }      //checks user by name
 
 
@@ -23,6 +35,15 @@ namespace GaletteCC.Api.Repositories
         {
             db.Users.Add(user);
             await db.SaveChangesAsync();
+        }
+
+        public async Task<bool> RemoveUserById(Guid id)
+        {
+            User? user = await GetUserById(id);
+            if(user == null) return false;
+            db.Users.Remove(user);
+            await db.SaveChangesAsync();
+            return true;
         }
 
     }

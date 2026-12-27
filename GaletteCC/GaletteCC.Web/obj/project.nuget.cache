@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "q8hS42gBcVs=",
+  "dgSpecHash": "Rgd65LAs7d0=",
   "success": true,
-  "projectFilePath": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\GaletteCC.Web.csproj",
+  "projectFilePath": "C:\\Prog\\Projects\\GaletteCCProject\\Code\\GaletteCC\\GaletteCC.Web\\GaletteCC.Web.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\matth\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.16\\microsoft.aspnetcore.app.internal.assets.10.0.16.nupkg.sha512",
     "C:\\Users\\matth\\.nuget\\packages\\microsoft.aspnetcore.authorization\\10.0.16\\microsoft.aspnetcore.authorization.10.0.16.nupkg.sha512",

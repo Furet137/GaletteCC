@@ -1,0 +1,13 @@
+﻿namespace GaletteCC.Web.Models
+{
+    public class EntryResponse
+    {
+        public Guid Id { get; set; }
+
+        public int Quantity { get; set; }
+
+        public int Calories { get; set; }
+
+        public FoodResponse? Food { get; set; }           //null for entries logged with only calories
+    }
+}

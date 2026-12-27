@@ -5,7 +5,6 @@ using Microsoft.JSInterop;
 namespace GaletteCC.Web.Services
 {
 
-    //Add the DI stuff here
     public class AuthService
     {
         private readonly HttpClient http;

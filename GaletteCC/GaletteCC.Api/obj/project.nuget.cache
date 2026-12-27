@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "sElt3UyTbAU=",
+  "dgSpecHash": "UykjXYXub10=",
   "success": true,
-  "projectFilePath": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\GaletteCC.Api.csproj",
+  "projectFilePath": "C:\\Prog\\Projects\\GaletteCCProject\\Code\\GaletteCC\\GaletteCC.Api\\GaletteCC.Api.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\matth\\.nuget\\packages\\azure.core\\1.50.0\\azure.core.1.50.0.nupkg.sha512",
     "C:\\Users\\matth\\.nuget\\packages\\azure.identity\\1.17.1\\azure.identity.1.17.1.nupkg.sha512",

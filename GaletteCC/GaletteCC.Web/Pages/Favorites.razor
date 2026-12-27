@@ -1,0 +1,85 @@
+﻿@page "/favorites"
+@using GaletteCC.Web.Models
+
+<PageTitle>Favorites</PageTitle>
+
+<h3>Favorites</h3>
+
+<div class="row">
+
+    <!-- Middle: new food form -->
+    <div class="col-md-7">
+        <h5>New food</h5>
+
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input id="name" type="text" class="form-control @(validName ? "" : "is-invalid")" placeholder="e.g. Rice" @bind="food.Name" />
+        </div>
+
+        <div class="row">
+            <div class="col mb-3">
+                <label for="protein" class="form-label">Protein (g)</label>
+                <input id="protein" type="number" class="form-control" placeholder="0" @bind="food.Protein" />
+            </div>
+            <div class="col mb-3">
+                <label for="carbs" class="form-label">Carbs (g)</label>
+                <input id="carbs" type="number" class="form-control" placeholder="0" @bind="food.Carbs" />
+            </div>
+            <div class="col mb-3">
+                <label for="fats" class="form-label">Fats (g)</label>
+                <input id="fats" type="number" class="form-control" placeholder="0" @bind="food.Fats" />
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col mb-3">
+                <label for="refQuantity" class="form-label">Reference quantity (g)</label>
+                <input id="refQuantity" type="number" class="form-control @(validRefQuantity ? "" : "is-invalid")"  placeholder="e.g. 100" @bind="food.RefQuantity" />
+            </div>
+            <div class="col mb-3">
+                <label for="calories" class="form-label">Calories (kcal)</label>
+                <input id="calories" type="number" class="form-control @(validCalories ? "" : "is-invalid")" placeholder="e.g. 130" @bind="food.Calories" />
+            </div>
+        </div>
+
+        <button class="btn btn-primary" @onclick="CreateFood">Add to favorites</button>
+    </div>
+
+    <!-- Right: list of favorite foods -->
+    <div class="col-md-5">
+        <h5>My foods</h5>
+
+        @if (favorites == null)
+        {
+            <p>Loading...</p>
+        }
+        else if (favorites.Count == 0)
+        {
+            <p class="text-muted">No favorites yet.</p>
+        }
+        else
+        {
+            <ul class="list-group">
+                @foreach (FoodResponse f in favorites)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <div>
+                            <div class="fw-bold">@f.Name</div>
+                            <small class="text-muted">
+                                @f.Calories kcal per @f.RefQuantity g ·
+                                P @(f.Protein ?? 0) g · C @(f.Carbs ?? 0) g · F @(f.Fats ?? 0) g
+                            </small>
+                        </div>
+                        <button type="button" class="btn btn-sm btn-outline-danger ms-2" @onclick="() => DeleteFavorite(f.Id)" title="Delete" aria-label="Delete @f.Name">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16" aria-hidden="true">
+                                <path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z" />
+                                <path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z" />
+                            </svg>
+                        </button>
+                    </li>
+                }
+            </ul>
+        }
+    </div>
+
+</div>

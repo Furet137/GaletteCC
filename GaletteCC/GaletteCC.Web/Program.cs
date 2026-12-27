@@ -19,6 +19,8 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.Configuration["ApiUrl"]!) });
 
 builder.Services.AddScoped<AuthService>();
+builder.Services.AddScoped<FoodService>();
+builder.Services.AddScoped<JournalService>();
 
 
 var host = builder.Build();

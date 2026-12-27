@@ -8,6 +8,20 @@ namespace GaletteCC.Api.Repositories
     {
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }        
 
-        public DbSet<User> Users {  get; set; }             //Liste utilisateurs
+        public DbSet<User> Users {  get; set; }             //Global User List
+
+        public DbSet<Food> Foods { get; set; }          // Global Food List
+
+        public DbSet<Entry> Entries { get; set; } //Global Entry List
+
+        public DbSet<DailyEntries> DailyEntries { get; set; } //Global Daily entries list
+
+        public DbSet<Journal> Journals { get; set; } // Global journal list
+
+
+        protected override void OnModelCreating(ModelBuilder modelBuilder)
+        {
+            modelBuilder.Entity<DailyEntries>().HasIndex(d => new { d.JournalId, d.Date }).IsUnique();
+        }
     }
 }

@@ -3332,11 +3332,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\GaletteCC.Api.csproj",
+      "projectUniqueName": "C:\\Prog\\Projects\\GaletteCCProject\\Code\\GaletteCC\\GaletteCC.Api\\GaletteCC.Api.csproj",
       "projectName": "GaletteCC.Api",
-      "projectPath": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\GaletteCC.Api.csproj",
+      "projectPath": "C:\\Prog\\Projects\\GaletteCCProject\\Code\\GaletteCC\\GaletteCC.Api\\GaletteCC.Api.csproj",
       "packagesPath": "C:\\Users\\matth\\.nuget\\packages\\",
-      "outputPath": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Api\\obj\\",
+      "outputPath": "C:\\Prog\\Projects\\GaletteCCProject\\Code\\GaletteCC\\GaletteCC.Api\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

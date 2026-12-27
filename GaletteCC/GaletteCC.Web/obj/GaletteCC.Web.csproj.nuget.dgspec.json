@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\GaletteCC.Web.csproj": {}
+    "C:\\Prog\\Projects\\GaletteCCProject\\Code\\GaletteCC\\GaletteCC.Web\\GaletteCC.Web.csproj": {}
   },
   "projects": {
-    "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\GaletteCC.Web.csproj": {
+    "C:\\Prog\\Projects\\GaletteCCProject\\Code\\GaletteCC\\GaletteCC.Web\\GaletteCC.Web.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\GaletteCC.Web.csproj",
+        "projectUniqueName": "C:\\Prog\\Projects\\GaletteCCProject\\Code\\GaletteCC\\GaletteCC.Web\\GaletteCC.Web.csproj",
         "projectName": "GaletteCC.Web",
-        "projectPath": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\GaletteCC.Web.csproj",
+        "projectPath": "C:\\Prog\\Projects\\GaletteCCProject\\Code\\GaletteCC\\GaletteCC.Web\\GaletteCC.Web.csproj",
         "packagesPath": "C:\\Users\\matth\\.nuget\\packages\\",
-        "outputPath": "C:\\Prog\\Projects\\GaletteCCProject\\GaletteCC\\GaletteCC.Backend\\GaletteCC.Web\\obj\\",
+        "outputPath": "C:\\Prog\\Projects\\GaletteCCProject\\Code\\GaletteCC\\GaletteCC.Web\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
