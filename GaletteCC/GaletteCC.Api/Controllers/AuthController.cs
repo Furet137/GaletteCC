@@ -1,5 +1,7 @@
 ﻿using Azure.Core;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
 
 namespace GaletteCC.Api.Controllers
 {
@@ -46,6 +48,15 @@ namespace GaletteCC.Api.Controllers
             return BadRequest();            //if not badrequest
         }
 
-
+        [Authorize]
+        [HttpGet("get-user")]
+        public async Task<IActionResult> GetUser()
+        {
+            string idText = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            Guid userId = Guid.Parse(idText);
+            UserResponse? user = await auth.GetUser(userId);
+            if (user != null) {return Ok(user); }
+            return BadRequest();
+        }
     }
 }

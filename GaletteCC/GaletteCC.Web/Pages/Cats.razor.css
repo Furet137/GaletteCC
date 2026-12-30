@@ -1,0 +1,193 @@
+﻿/* Catalog */
+.rarity-title {
+    text-transform: capitalize;
+    font-weight: bold;
+}
+
+.catalog {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 1rem;
+}
+
+.cat-card {
+    text-align: center;
+}
+
+.cat-image {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+}
+
+.cat-image.locked {
+    filter: brightness(0);      /* fully black silhouette */
+}
+
+.chance {
+    font-size: 0.6em;
+    opacity: 0.8;
+}
+
+
+/* Rolling animation */
+.roll-dialog {
+    max-width: 760px;
+}
+
+.roll-content {
+    background: #14141c;
+    padding: 1.5rem 0;
+    align-items: center;
+}
+
+.reel-window {
+    position: relative;
+    width: 700px;               /* must match ReelViewWidth in Cats.razor.cs */
+    height: 220px;
+    overflow: hidden;
+    /* fades the reel out towards the edges */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 25%, black 75%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 25%, black 75%, transparent);
+}
+
+.reel-strip {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    will-change: transform;
+}
+
+.reel-item {
+    position: relative;
+    flex: 0 0 140px;            /* must match ReelItemWidth in Cats.razor.cs */
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.reel-item img {
+    position: relative;
+    width: 96px;
+    height: 96px;
+    object-fit: contain;
+}
+
+.reel-item img.locked {
+    filter: brightness(0);      /* cats the user hasnt found yet stay black in the reel */
+}
+
+.reel-marker {
+    position: absolute;
+    top: 10px;
+    bottom: 10px;
+    left: 50%;
+    width: 3px;
+    transform: translateX(-50%);
+    background: rgba(255, 255, 255, 0.85);
+    box-shadow: 0 0 10px white;
+    border-radius: 2px;
+}
+
+
+/* Beams of light behind a cat, in its rarity colour (set with --rarity) */
+.beams {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: repeating-conic-gradient(
+        color-mix(in srgb, var(--rarity) 75%, transparent) 0deg 7deg,
+        transparent 7deg 22deg);
+    -webkit-mask-image: radial-gradient(circle, black 15%, transparent 70%);
+    mask-image: radial-gradient(circle, black 15%, transparent 70%);
+    animation: spin 10s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+
+/* Result */
+.result-dialog {
+    max-width: 520px;
+}
+
+.result-content {
+    background: #14141c;
+    color: white;
+    align-items: center;
+    padding: 1.5rem;
+    overflow: hidden;
+}
+
+.result-stage {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-glow {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 200px;
+    height: 200px;
+    translate: -50% -50%;
+    border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--rarity) 70%, white) 0%, transparent 70%);
+    pointer-events: none;           /*make beams not catch clicks*/
+}
+
+.result-beams {
+    inset: auto;
+    left: 50%;
+    top: 50%;
+    width: calc(280px * var(--beam-scale));     /* rarer = bigger beams */
+    height: calc(280px * var(--beam-scale));
+    translate: -50% -50%;
+    animation-duration: 6s;
+}
+
+.result-image {
+    position: relative;
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    animation: pop 0.6s ease-out;
+}
+.result-content .rarity-title,
+.result-name,
+.result-content .btn {
+    position: relative; /* draws the text and button above the beams */
+    z-index: 1;
+}
+
+@keyframes pop {
+    0% {
+        transform: scale(0.3);
+        opacity: 0;
+    }
+
+    70% {
+        transform: scale(1.1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.result-name {
+    margin: 0.25rem 0 0;
+}

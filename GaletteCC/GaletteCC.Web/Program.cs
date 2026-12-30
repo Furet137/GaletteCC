@@ -21,6 +21,7 @@ builder.Services.AddScoped(sp => new HttpClient { BaseAddress = new Uri(builder.
 builder.Services.AddScoped<AuthService>();
 builder.Services.AddScoped<FoodService>();
 builder.Services.AddScoped<JournalService>();
+builder.Services.AddScoped<CatService>();
 
 
 var host = builder.Build();

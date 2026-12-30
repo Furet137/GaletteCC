@@ -16,6 +16,18 @@ namespace GaletteCC.Api.Repositories
             return entry;
         }
 
+        public async Task<Entry?> GetUserEntry(Guid userId, Guid dailyEntriesId, Guid id)           //checks entry by id, only inside the given day of the user's journal (read only, not tracked by EF)
+        {
+            Entry? entry = await db.Users
+                .Where(u => u.Id == userId)
+                .SelectMany(u => u.Journal.DailyEntries)
+                .Where(d => d.Id == dailyEntriesId)
+                .SelectMany(d => d.Entries)
+                .AsNoTracking()
+                .SingleOrDefaultAsync(e => e.Id == id);
+            return entry;
+        }
+
         public async Task AddEntry(Entry entry)            //Adds a new entry to the db
         {
             db.Entries.Add(entry);

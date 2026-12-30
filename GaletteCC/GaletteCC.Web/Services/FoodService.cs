@@ -1,33 +1,25 @@
-﻿using System.Net;
-using Microsoft.JSInterop;
+﻿using Microsoft.JSInterop;
 using Microsoft.AspNetCore.Components;
 using GaletteCC.Web.Models;
 using System.Net.Http.Json;
 
 namespace GaletteCC.Web.Services
 {
-    public class FoodService
+    //HandleUnauthorized (inherited from AuthorizableService): if the response is a 401, removes the token, goes to the login page and returns true. Otherwise returns false
+    public class FoodService : AuthorizableService
     {
-        private readonly HttpClient http;
         private readonly ILogger<FoodService> logger;
-        private readonly IJSRuntime js;
-        private readonly NavigationManager nav;
-        public FoodService(HttpClient http, IJSRuntime js, NavigationManager nav, ILogger<FoodService> logger) { this.http = http; this.logger = logger; this.js = js; this.nav = nav; }
+        public FoodService(HttpClient http, IJSRuntime js, NavigationManager nav, ILogger<FoodService> logger) : base(http, js, nav) { this.logger = logger; }
 
 
 
 
-        public async Task<bool> CreateFoodEntry(FoodRequest req)
+        public async Task<bool> CreateFoodEntry(FoodRequest req)          //Creates a new food, returns true if it worked
         {
             JsonContent body = JsonContent.Create(req);
             HttpResponseMessage response = await http.PostAsync("food/create", body);
 
-            if (response.StatusCode == HttpStatusCode.Unauthorized)
-            {
-                await js.InvokeVoidAsync("localStorage.removeItem", "token");
-                nav.NavigateTo("/login");
-                return false;
-            }
+            if (await HandleUnauthorized(response)) { return false; }
             if (!response.IsSuccessStatusCode) { return false; }
             return true;
         }
@@ -36,27 +28,17 @@ namespace GaletteCC.Web.Services
         {
             HttpResponseMessage response = await http.GetAsync("food/get-favorites");
 
-            if(response.StatusCode == HttpStatusCode.Unauthorized)
-            {
-                await js.InvokeVoidAsync("localStorage.removeItem", "token");
-                nav.NavigateTo("/login");
-                return null;
-            }
+            if (await HandleUnauthorized(response)) { return null; }
             List<FoodResponse>? foods = await response.Content.ReadFromJsonAsync<List<FoodResponse>>();
 
             return foods;
         }
 
-        public async Task<bool> DeleteFood(Guid foodId)
+        public async Task<bool> DeleteFood(Guid foodId)                   //Deletes the food with the given id, returns true if it worked
         {
             HttpResponseMessage response = await http.DeleteAsync($"food/delete/{foodId}");
 
-            if (response.StatusCode == HttpStatusCode.Unauthorized)
-            {
-                await js.InvokeVoidAsync("localStorage.removeItem", "token");
-                nav.NavigateTo("/login");
-                return false;
-            }
+            if (await HandleUnauthorized(response)) { return false; }
             if (response.IsSuccessStatusCode) { return true; }
             return false;
         }

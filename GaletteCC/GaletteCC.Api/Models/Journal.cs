@@ -26,6 +26,5 @@ namespace GaletteCC.Api.Models
             dailyEntries.Remove(day);
             return true;
         }
-        public Guid UserId { get; set; }
     }
 }

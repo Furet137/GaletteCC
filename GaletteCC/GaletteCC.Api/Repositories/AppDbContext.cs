@@ -18,6 +18,9 @@ namespace GaletteCC.Api.Repositories
 
         public DbSet<Journal> Journals { get; set; } // Global journal list
 
+        public DbSet<Cat> Cats { get; set; }                 //global cat list
+
+        public DbSet<UserCat> UserCats { get; private set; }            //global cats list (associated to a user)
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

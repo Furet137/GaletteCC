@@ -15,13 +15,20 @@ namespace GaletteCC.Api.Repositories
             Journal? journal = await db.Journals.SingleOrDefaultAsync(x => x.Id == id);
             return journal;
         }
-        public async Task<Journal?> GetJournalWithDatesByUser(Guid userId)
+        public async Task<Journal?> GetJournalByUser(Guid userId)           //the user's journal without its days
         {
             Journal? journal = await db.Users
                 .Where(u => u.Id == userId)
                 .Select(u => u.Journal)
-                .Include(j => j.DailyEntries)
                 .SingleOrDefaultAsync();
+            return journal;
+        }
+
+        public async Task<Journal?> GetJournalWithDatesByUser(Guid userId)
+        {
+            Journal? journal = await db.Journals
+                .Include(j => j.DailyEntries)
+                .SingleOrDefaultAsync(j => db.Users.Any(u => u.Id == userId && u.Journal.Id == j.Id));
             return journal;
         }
 

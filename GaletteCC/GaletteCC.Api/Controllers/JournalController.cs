@@ -21,30 +21,53 @@ namespace GaletteCC.Api.Controllers
 
         public async Task<IActionResult> CreateEntry(Guid dailyId, EntryRequest request) //Creates entry
         {
-            bool success = await journalService.CreateEntry(dailyId, request);
+            Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            bool success = await journalService.CreateEntry(userId, dailyId, request);
 
             if (success) { return Ok(); }
-            return BadRequest();
+            return NotFound();
 
         }
 
         [Authorize] 
-        [HttpDelete("delete-entry/{dailyId}")]
-        public async Task<IActionResult> DeleteEntry(Guid dailyId)                  //Deletes an entry and deletes food too if food isnt in favorites
+        [HttpDelete("delete-entry/{dailyId}/{entryId}")]
+        public async Task<IActionResult> DeleteEntry(Guid dailyId, Guid entryId)                  //Deletes an entry and deletes food too if food isnt in favorites
         {
-            await journalService.DeleteEntry(dailyId);
-            return Ok();
+            Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            bool success = await journalService.DeleteEntry(userId, dailyId, entryId);
+
+            if (success) { return Ok(); }
+            return NotFound();
         }
 
         [Authorize]
-        [HttpGet("get-entries/{journalId}")]
-        public async Task<ActionResult<DailyEntriesResponse>> GetDailyEntries(Guid journalId, DateOnly date)         //Gets all info for 1 day object
+        [HttpGet("get-day/{date}")]
+        public async Task<ActionResult<DailyEntriesResponse>> GetDailyEntries(DateOnly date)         //Gets all info for 1 day object
         {
-            DailyEntriesResponse ds = await journalService.GetDailyEntries(journalId, date);
+            Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            DailyEntriesResponse? ds = await journalService.GetDailyEntries(userId, date);
+            if (ds == null) { return NotFound(); }
 
             return Ok(ds);
 
         }
+
+        [Authorize]
+        [HttpPost("create-day/{date}")]
+        public async Task<IActionResult> CreateDay(DateOnly date)           //Adds a new day to the user's journal
+        {
+            string idText = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            Guid userId = Guid.Parse(idText);
+
+            bool success = await journalService.CreateDailyEntries(userId, date);
+            if(success) { return Ok(); }
+            return BadRequest();
+        }
+
+
 
         [Authorize]
         [HttpGet("get-journal")]

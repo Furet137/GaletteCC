@@ -1,75 +1,63 @@
 ﻿namespace GaletteCC.Api.Services
 {
-    public class JournalService
+    public class JournalService : UserOwnedService
     {
         private readonly JournalRepository repo;
         private readonly ILogger<JournalService> lg;
         private readonly FoodService foodService;
-        private readonly EntryRepository entryRepo;
-        private readonly DailyEntriesRepository dailyEntriesRepo;
 
-        public JournalService(JournalRepository journalRepo, EntryRepository entryRepo, DailyEntriesRepository dailyEntriesRepo, FoodService foodService, ILogger<JournalService> logger) { repo = journalRepo; this.entryRepo = entryRepo; this.dailyEntriesRepo = dailyEntriesRepo; this.foodService = foodService; lg = logger; }
+        public JournalService(JournalRepository journalRepo, EntryRepository entryRepo, DailyEntriesRepository dailyEntriesRepo, FoodRepository foodRepo, FoodService foodService, ILogger<JournalService> logger) : base(foodRepo, dailyEntriesRepo, entryRepo) { repo = journalRepo; this.foodService = foodService; lg = logger; }
 
-        public async Task<bool> CreateEntry(Guid dailyEntriesId, EntryRequest entryRequest)         //Adds a new food entry
-        {   
-            Food? food = null;
-            int calories = entryRequest.Calories;                   //used as is when there's no food
+        public async Task<bool> CreateEntry(Guid user, Guid dailyEntriesId, EntryRequest entryRequest)         //Adds a new food entry, returns false if the day isnt in the user's journal
+        {
+            DailyEntries? day = await FindUserObject<DailyEntries>(user, dailyEntriesId);
+            if (day == null) { lg.LogInformation("Day not found in the user's journal"); return false; }
 
-            if (entryRequest.Food != null)
-            {
-                food = new Food
-                {
-                    Name = entryRequest.Food.Name,
-                    Protein = entryRequest.Food.Protein,
-                    CarboHydrates = entryRequest.Food.Carbs,
-                    Fats = entryRequest.Food.Fats,
-                    RefQuantity = entryRequest.Food.RefQuantity,
-                    Calories = entryRequest.Food.Calories,
-                    UserId = null
-                };
-                calories = CalculateCalories(food, entryRequest.Quantity);
-            }
-
-            Entry entry = new Entry
-            {
-                Quantity = entryRequest.Quantity,
-                Food = food,
-                Calories = calories,
-                DailyEntriesId = dailyEntriesId
-            };
+            entryRequest.FillFromFood();            //does the cross product and fills for every macro and the calories, does nothing if food is null(macros and calories keep arbitrary values)
+            Entry entry = entryRequest.ToEntry(day.Id);     //transforms dto to model
 
             await entryRepo.AddEntry(entry);
-            await dailyEntriesRepo.AddToTotalCalories(dailyEntriesId, calories);            //keeps the day's stored total up to date
+            await dailyEntriesRepo.AddToTotals(day.Id, entry.Calories, entry.Protein ?? 0, entry.CarboHydrates ?? 0, entry.Fats ?? 0);            //keeps the day's stored totals up to date
 
             return true;
         }
 
-        public async Task DeleteEntry(Guid entryId)
+        public async Task<bool> DeleteEntry(Guid user, Guid dailyEntriesId, Guid entryId)     //Deletes an entry, returns false if it isnt in that day of the user's journal
         {
-            Entry? entry = await entryRepo.GetEntryById(entryId);
-            if (entry == null) { lg.LogInformation("Entry didnt exist in the database"); return; }
+            Entry? entry = await FindUserObject<Entry>(user, entryId, dailyEntriesId);
+            if (entry == null) { lg.LogInformation("Entry not found in the user's journal"); return false; }
 
-            Guid dailyEntriesId = entry.DailyEntriesId;
-            int calories = entry.Calories;
+            bool success = await entryRepo.RemoveEntryById(entry.Id);
+            if (!success) { lg.LogInformation("Entry couldnt be deleted"); return false; }
 
-            bool success = await entryRepo.RemoveEntryById(entryId);
-            if (!success) { lg.LogInformation("Entry couldnt be deleted"); return; }
-
-            await dailyEntriesRepo.AddToTotalCalories(dailyEntriesId, -calories);            //keeps the day's stored total up to date
+            await dailyEntriesRepo.AddToTotals(entry.DailyEntriesId, -entry.Calories, -(entry.Protein ?? 0), -(entry.CarboHydrates ?? 0), -(entry.Fats ?? 0));            //keeps the day's stored totals up to date
+            return true;
         }
 
 
-        public async Task<DailyEntriesResponse> GetDailyEntries(Guid journalId, DateOnly date)                          //Returns a single daily entries object with all entries, creates it if it doesnt exist yet
+        public async Task<DailyEntriesResponse?> GetDailyEntries(Guid user, DateOnly date)                          //Returns a single day of the user's journal with all entries, creates it if it doesnt exist yet. Null if the user has no journal
         {
-            DailyEntries? dailyEntries = await dailyEntriesRepo.GetDailyEntriesByJournalDate(journalId, date);
+            Journal? journal = await repo.GetJournalByUser(user);
+            if (journal == null) { lg.LogInformation("User has no journal"); return null; }
+
+            DailyEntries? dailyEntries = await dailyEntriesRepo.GetDailyEntriesByJournalDate(journal.Id, date);
             if (dailyEntries == null)
             {
-                dailyEntries = new DailyEntries { JournalId = journalId, Date = date };
+                dailyEntries = new DailyEntries { JournalId = journal.Id, Date = date };
                 await dailyEntriesRepo.AddDailyEntries(dailyEntries);
             }
 
             return ToDailyEntriesResponse(dailyEntries);
         }
+
+        public async Task<bool> CreateDailyEntries(Guid user, DateOnly date)        //Adds a new day to the user's journal(every total is initially 0)
+        {
+            Journal? j = await repo.GetJournalByUser(user);
+            if(j == null) { return false; }
+            DailyEntries d = new DailyEntries { Date = date , JournalId = j.Id};
+            bool added = await dailyEntriesRepo.AddDailyEntries(d);         //false if that day already exists
+            return added;
+        }               
 
 
         public async Task<JournalResponse> GetJournal(Guid user)                    //Returns a journal with daily entries (no entries inside each one just the date )
@@ -89,7 +77,15 @@
 
         private DailyEntriesResponse ToDailyEntriesResponse(DailyEntries day)          //Copies a day and its entries into DTOs (no link back to the journal)
         {
-            DailyEntriesResponse response = new DailyEntriesResponse { Id = day.Id, Date = day.Date, TotalCalories = day.TotalCalories };
+            DailyEntriesResponse response = new DailyEntriesResponse
+            {
+                Id = day.Id,
+                Date = day.Date,
+                TotalCalories = day.TotalCalories,
+                TotalProtein = day.TotalProtein,
+                TotalCarbs = day.TotalCarboHydrates,
+                TotalFats = day.TotalFats
+            };
 
             foreach (Entry entry in day.Entries)
             {
@@ -113,6 +109,9 @@
                     Id = entry.Id,
                     Quantity = entry.Quantity,
                     Calories = entry.Calories,
+                    Protein = entry.Protein,
+                    Carbs = entry.CarboHydrates,
+                    Fats = entry.Fats,
                     Food = food
                 });
             }
@@ -120,11 +119,5 @@
             return response;
         }
 
-
-        private int CalculateCalories(Food food, int quantity)          //food calories * quantity eaten / food's reference quantity
-        {
-            if (food.RefQuantity == 0) { return 0; }
-            return (int)Math.Round((double)food.Calories * quantity / food.RefQuantity);
-        }
     }
 }

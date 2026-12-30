@@ -1,4 +1,4 @@
-﻿using Microsoft.AspNetCore.Authorization;
+﻿ using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 
@@ -45,9 +45,12 @@ namespace GaletteCC.Api.Controllers
         [HttpDelete("delete/{foodId}")]
         public async Task<IActionResult> DeleteFavoriteFood(Guid foodId)
         {
-            bool success = await foodService.DeleteFavoriteFood(foodId);
+            string idText = User.FindFirstValue(ClaimTypes.NameIdentifier)!;
+            Guid userId = Guid.Parse(idText);
+
+            bool success = await foodService.DeleteFavoriteFood(userId, foodId);
             if (success) { return Ok(); }
-            return BadRequest();
+            return NotFound();
         }
     }
 }

@@ -1,11 +1,10 @@
 ﻿namespace GaletteCC.Api.Services
 {
-    public class FoodService
+    public class FoodService : UserOwnedService
     {
-        private readonly FoodRepository repo;
         private readonly ILogger<FoodService> lg;
 
-        public FoodService(FoodRepository foodRepo, ILogger<FoodService> logger) { repo = foodRepo; lg = logger; }
+        public FoodService(FoodRepository foodRepo, DailyEntriesRepository dailyEntriesRepo, EntryRepository entryRepo, ILogger<FoodService> logger) : base(foodRepo, dailyEntriesRepo, entryRepo) { lg = logger; }
 
 
 
@@ -14,7 +13,7 @@
             Food f = new Food { Name = foodRequest.Name, Protein = foodRequest.Protein, CarboHydrates = foodRequest.Carbs, Fats = foodRequest.Fats, RefQuantity = foodRequest.RefQuantity, Calories = foodRequest.Calories, UserId = user};
 
 
-            await repo.AddFood(f);
+            await foodRepo.AddFood(f);
 
             return true;
 
@@ -22,7 +21,7 @@
 
         public async Task<List<FoodResponse>> GetFavorites(Guid user)
         {
-            List<Food> foods = await repo.GetUserFavorites(user);
+            List<Food> foods = await foodRepo.GetUserFavorites(user);
             List<FoodResponse> response = new List<FoodResponse>();
 
             foreach (Food food in foods)
@@ -33,9 +32,12 @@
             return response;
         }
 
-        public async Task<bool > DeleteFavoriteFood(Guid food)
+        public async Task<bool> DeleteFavoriteFood(Guid user, Guid foodId)          //Deletes a favorite, returns false if the user has no food with this id
         {
-            bool response = await repo.RemoveFoodById(food);
+            Food? food = await FindUserObject<Food>(user, foodId);
+            if (food == null) { lg.LogInformation("Food not found for this user"); return false; }
+
+            bool response = await foodRepo.RemoveFoodById(food.Id);
             return response;
         }
 

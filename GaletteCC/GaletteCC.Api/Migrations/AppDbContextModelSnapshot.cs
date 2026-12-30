@@ -22,6 +22,26 @@ namespace GaletteCC.Api.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("GaletteCC.Api.Models.Cat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("Rarity")
+                        .HasColumnType("int");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Cats");
+                });
+
             modelBuilder.Entity("GaletteCC.Api.Models.DailyEntries", b =>
                 {
                     b.Property<Guid>("Id")
@@ -35,6 +55,15 @@ namespace GaletteCC.Api.Migrations
                         .HasColumnType("uniqueidentifier");
 
                     b.Property<int>("TotalCalories")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TotalCarboHydrates")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TotalFats")
+                        .HasColumnType("int");
+
+                    b.Property<int?>("TotalProtein")
                         .HasColumnType("int");
 
                     b.HasKey("Id");
@@ -54,11 +83,20 @@ namespace GaletteCC.Api.Migrations
                     b.Property<int>("Calories")
                         .HasColumnType("int");
 
+                    b.Property<int?>("CarboHydrates")
+                        .HasColumnType("int");
+
                     b.Property<Guid>("DailyEntriesId")
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<int?>("Fats")
+                        .HasColumnType("int");
+
                     b.Property<Guid?>("FoodId")
                         .HasColumnType("uniqueidentifier");
+
+                    b.Property<int?>("Protein")
+                        .HasColumnType("int");
 
                     b.Property<int>("Quantity")
                         .HasColumnType("int");
@@ -112,13 +150,7 @@ namespace GaletteCC.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uniqueidentifier");
-
                     b.HasKey("Id");
-
-                    b.HasIndex("UserId")
-                        .IsUnique();
 
                     b.ToTable("Journals");
                 });
@@ -129,6 +161,12 @@ namespace GaletteCC.Api.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<Guid>("JournalId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.Property<DateOnly>("LastEntry")
+                        .HasColumnType("date");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -137,9 +175,43 @@ namespace GaletteCC.Api.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Rolls")
+                        .HasColumnType("int");
+
                     b.HasKey("Id");
 
+                    b.HasIndex("JournalId");
+
                     b.ToTable("Users");
+                });
+
+            modelBuilder.Entity("GaletteCC.Api.Models.UserCat", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CatId")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("Discovered")
+                        .HasColumnType("date");
+
+                    b.Property<int>("Found")
+                        .HasColumnType("int");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uniqueidentifier");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CatId");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("UserCats");
                 });
 
             modelBuilder.Entity("GaletteCC.Api.Models.DailyEntries", b =>
@@ -175,13 +247,34 @@ namespace GaletteCC.Api.Migrations
                         .HasForeignKey("UserId");
                 });
 
-            modelBuilder.Entity("GaletteCC.Api.Models.Journal", b =>
+            modelBuilder.Entity("GaletteCC.Api.Models.User", b =>
                 {
-                    b.HasOne("GaletteCC.Api.Models.User", null)
-                        .WithOne("Journal")
-                        .HasForeignKey("GaletteCC.Api.Models.Journal", "UserId")
+                    b.HasOne("GaletteCC.Api.Models.Journal", "Journal")
+                        .WithMany()
+                        .HasForeignKey("JournalId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("Journal");
+                });
+
+            modelBuilder.Entity("GaletteCC.Api.Models.UserCat", b =>
+                {
+                    b.HasOne("GaletteCC.Api.Models.Cat", "Cat")
+                        .WithMany()
+                        .HasForeignKey("CatId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("GaletteCC.Api.Models.User", "User")
+                        .WithMany("UserCats")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Cat");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("GaletteCC.Api.Models.DailyEntries", b =>
@@ -198,8 +291,7 @@ namespace GaletteCC.Api.Migrations
                 {
                     b.Navigation("Favorites");
 
-                    b.Navigation("Journal")
-                        .IsRequired();
+                    b.Navigation("UserCats");
                 });
 #pragma warning restore 612, 618
         }

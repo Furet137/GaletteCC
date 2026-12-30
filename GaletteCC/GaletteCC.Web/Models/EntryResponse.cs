@@ -8,6 +8,12 @@
 
         public int Calories { get; set; }
 
+        public int? Protein { get; set; }
+
+        public int? Carbs { get; set; }
+
+        public int? Fats { get; set; }
+
         public FoodResponse? Food { get; set; }           //null for entries logged with only calories
     }
 }

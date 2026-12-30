@@ -10,6 +10,12 @@
 
         public int Calories { get; set; }          //stored, calculated once when the entry is created (or typed in directly if there's no food)
 
+        public int? Protein { get; set; } = 0;          //macros for the quantity eaten, stored like Calories (Food only has them for RefQuantity)
+
+        public int? CarboHydrates { get; set; } = 0;
+
+        public int? Fats { get; set; } = 0;
+
         public Guid DailyEntriesId { get; set; }
     }
 }

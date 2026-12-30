@@ -13,6 +13,20 @@
 
         public required int Calories { get; set; }
 
+        public Food ToFood()            //copies the request into a new food, with no user (set UserId after if it's a favorite)
+        {
+            return new Food
+            {
+                Name = Name,
+                Protein = Protein,
+                CarboHydrates = Carbs,
+                Fats = Fats,
+                RefQuantity = RefQuantity,
+                Calories = Calories,
+                UserId = null
+            };
+        }
+
 
     }
 }

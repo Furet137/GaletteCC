@@ -42,6 +42,7 @@ namespace GaletteCC.Api.Services
 
             return token;
         }
+
         private bool CheckPassword(string password, User user)
         {
 
@@ -67,6 +68,17 @@ namespace GaletteCC.Api.Services
             string token = new JsonWebTokenHandler().CreateToken(descriptor);                       //the token itself
 
             return token;
+        }
+
+
+        public async Task<UserResponse?> GetUser(Guid userId)
+        {
+            User? user = await repo.GetUserById(userId);
+
+            if(user == null) { return null; }
+
+            UserResponse response = new UserResponse { Id = userId , Name = user.Name, LastEntry = user.LastEntry, Rolls = user.Rolls};
+            return response;
         }
 
 
