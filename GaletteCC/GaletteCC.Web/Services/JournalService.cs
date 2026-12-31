@@ -11,16 +11,22 @@ namespace GaletteCC.Web.Services
     public class JournalService : AuthorizableService
     {
         private readonly ILogger<JournalService> logger;
-        public JournalService(HttpClient http, IJSRuntime js, NavigationManager nav, ILogger<JournalService> logger) : base(http, js, nav) { this.logger = logger; }
+        private readonly AuthService authService;
+        public JournalService(HttpClient http, IJSRuntime js, NavigationManager nav, AuthService authService, ILogger<JournalService> logger) : base(http, js, nav) { this.logger = logger; this.authService = authService; }
 
-        public async Task<bool> CreateEntry(EntryRequest entry)           //Creates entry inside a dailyentries object
+        public async Task<EntryCreationResponse?> CreateEntry(EntryRequest entry)           //Creates entry inside a dailyentries object
         {
             JsonContent body = JsonContent.Create(entry);
             HttpResponseMessage response = await http.PostAsync($"journal/create-entry/{entry.DailyEntriesId}", body);
 
-            if (await HandleUnauthorized(response)) { return false; } //Inherited mehod checks authorizastion
-            if (!response.IsSuccessStatusCode) { return false; }
-            return true;
+            if (await HandleUnauthorized(response)) { return null; } //Inherited mehod checks authorizastion
+            if (!response.IsSuccessStatusCode) { return null; }
+
+            EntryCreationResponse? entryCreationResponse = await response.Content.ReadFromJsonAsync<EntryCreationResponse>();
+            if(entryCreationResponse == null) { return null; }
+            if(entryCreationResponse.AddedRolls) { authService.UpdateUser(entryCreationResponse.User); }
+
+            return entryCreationResponse;
         }
 
         public async Task<bool> DeleteEntry(Guid entryId, Guid dailyId)           //Deletes an entry, dailyId is the day the entry is in

@@ -8,8 +8,8 @@
         public Journal Journal { get; set; } = new Journal();
         public List<Food> Favorites { get; set; } = new List<Food>();
         public List<UserCat> UserCats { get; set; } = new List<UserCat>();
-        public DateOnly LastEntry {  get; set; }
-        public int Rolls{ get; set; } = 0;
+        public DateOnly LastEntry {  get; set; } = DateOnly.FromDateTime(DateTime.Now);
+        public int Rolls{ get; set; } = 3;
         public User() { }
     }
 }

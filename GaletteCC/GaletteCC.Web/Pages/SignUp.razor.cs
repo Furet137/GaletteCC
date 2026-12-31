@@ -12,6 +12,7 @@ namespace GaletteCC.Web.Pages
         private bool passwordFailed = false;
 
         [Inject] private AuthService auth { get; set; } = default!;
+        [Inject] private NavigationManager nav { get; set; } = default!;
 
 
         private async Task SignUpClick()
@@ -38,6 +39,11 @@ namespace GaletteCC.Web.Pages
             {
                 passwordFailed = true;
             }
+        }
+
+        private void NavLogin()
+        {
+            nav.NavigateTo("/login");
         }
 
     }

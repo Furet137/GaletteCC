@@ -15,7 +15,7 @@
     {
         @foreach (DailyEntriesResponse d in journal.DailyEntries.OrderBy(day => day.Date))
         {
-            <button class="btn day-button @(day != null && day.Id == d.Id ? "btn-primary" : "btn-outline-primary")" @onclick="() => SelectDay(d.Date)">
+            <button class="btn day-button @(day != null && day.Id == d.Id ? "btn-primary" : "btn-outline-primary")" @onclick="() => SelectDay(d)">
                 <div class="fw-bold">@d.Date.ToString("MMM d")</div>
                 <small>@d.TotalCalories kcal</small>
             </button>
@@ -175,5 +175,13 @@
                 </div>
             </div>
         </div>
+    </div>
+}
+
+<!-- Toast: small message in the bottom right corner, shown by ShowToast() -->
+@if (toast != null)
+{
+    <div class="toast show position-fixed bottom-0 end-0 m-3 text-bg-dark" style="z-index: 1090">
+        <div class="toast-body">@toast</div>
     </div>
 }

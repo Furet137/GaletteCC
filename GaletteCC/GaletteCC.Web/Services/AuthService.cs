@@ -20,7 +20,6 @@ namespace GaletteCC.Web.Services
             if (user != null) { return user; }      //quick cache access
 
             HttpResponseMessage response = await http.GetAsync("auth/get-user");
-            if (await HandleUnauthorized(response)) { return null; } //Inherited mehod checks authorizastion
             if (!response.IsSuccessStatusCode) { return null; }
 
             user = await response.Content.ReadFromJsonAsync<UserResponse>();

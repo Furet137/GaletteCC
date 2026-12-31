@@ -1,7 +1,46 @@
 ﻿@page "/"
 
-<h3>Home</h3>
+<PageTitle>Home</PageTitle>
 
-@code {
+<!-- Title: welcome message if logged in, invitation to log in otherwise -->
+<h1 class="home-title">
+    @if (!loaded)
+    {
+        <span>Loading...</span>
+    }
+    else if (user != null)
+    {
+        <span>Welcome @user.Name!</span>
+    }
+    else
+    {
+        <span>Looks like you're new here! Log in to get started.</span>
+    }
+</h1>
 
-}
+<!-- The 4 cards, each one navigates to its page -->
+<div class="home-grid">
+    <div class="home-card" @onclick="() => CardClicked(1)">
+        <img class="home-card-image" src="Images/Cats/AuthentificationCat.png" alt="" />
+        <span class="home-card-text">Login</span>
+        @if (flashingCard == 1) { <div class="home-card-flash"></div> }
+    </div>
+
+    <div class="home-card" @onclick="() => CardClicked(2)">
+        <img class="home-card-image" src="Images/Cats/RollCat.png" alt="" />
+        <span class="home-card-text">Cat Catalogue</span>
+        @if (flashingCard == 2) { <div class="home-card-flash"></div> }
+    </div>
+
+    <div class="home-card" @onclick="() => CardClicked(3)">
+        <img class="home-card-image" src="Images/Cats/JournalCat.png" alt="" />
+        <span class="home-card-text">Journal</span>
+        @if (flashingCard == 3) { <div class="home-card-flash"></div> }
+    </div>
+
+    <div class="home-card" @onclick="() => CardClicked(4)">
+        <img class="home-card-image" src="Images/Cats/FoodCat.png" alt="" />
+        <span class="home-card-text">Foods</span>
+        @if (flashingCard == 4) { <div class="home-card-flash"></div> }
+    </div>
+</div>

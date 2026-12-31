@@ -23,10 +23,10 @@ namespace GaletteCC.Api.Controllers
         {
             Guid userId = Guid.Parse(User.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-            bool success = await journalService.CreateEntry(userId, dailyId, request);
+             EntryCreationResponse? response = await journalService.CreateEntry(userId, dailyId, request);
 
-            if (success) { return Ok(); }
-            return NotFound();
+            if (response != null) { return Ok(response); }
+            return Problem();
 
         }
 

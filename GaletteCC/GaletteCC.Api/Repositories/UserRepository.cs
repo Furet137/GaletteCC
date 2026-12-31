@@ -46,5 +46,11 @@ namespace GaletteCC.Api.Repositories
             return true;
         }
 
+
+        public async Task Save()            //saves changes made to users loaded from this repository (like Rolls--)
+        {
+            await db.SaveChangesAsync();
+        }
+
     }
 }

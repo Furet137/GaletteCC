@@ -5,21 +5,57 @@
         private readonly JournalRepository repo;
         private readonly ILogger<JournalService> lg;
         private readonly FoodService foodService;
+        private readonly UserRepository userRepo;
 
-        public JournalService(JournalRepository journalRepo, EntryRepository entryRepo, DailyEntriesRepository dailyEntriesRepo, FoodRepository foodRepo, FoodService foodService, ILogger<JournalService> logger) : base(foodRepo, dailyEntriesRepo, entryRepo) { repo = journalRepo; this.foodService = foodService; lg = logger; }
+        public JournalService(JournalRepository journalRepo, EntryRepository entryRepo, DailyEntriesRepository dailyEntriesRepo, FoodRepository foodRepo, FoodService foodService, UserRepository userRepo, ILogger<JournalService> logger) : base(foodRepo, dailyEntriesRepo, entryRepo) { repo = journalRepo; this.foodService = foodService; this.userRepo = userRepo; lg = logger; }
 
-        public async Task<bool> CreateEntry(Guid user, Guid dailyEntriesId, EntryRequest entryRequest)         //Adds a new food entry, returns false if the day isnt in the user's journal
+        public async Task<EntryCreationResponse?> CreateEntry(Guid userId, Guid dailyEntriesId, EntryRequest entryRequest)         //Adds a new food entry, returns false if the day isnt in the user's journal
         {
-            DailyEntries? day = await FindUserObject<DailyEntries>(user, dailyEntriesId);
-            if (day == null) { lg.LogInformation("Day not found in the user's journal"); return false; }
+            User? user = await userRepo.GetUserById(userId);
+            if (user == null) { return null; }
+
+            DailyEntries? day = await FindUserObject<DailyEntries>(userId, dailyEntriesId);
+            if (day == null) { lg.LogInformation("Day not found in the user's journal"); return null; }
 
             entryRequest.FillFromFood();            //does the cross product and fills for every macro and the calories, does nothing if food is null(macros and calories keep arbitrary values)
             Entry entry = entryRequest.ToEntry(day.Id);     //transforms dto to model
 
             await entryRepo.AddEntry(entry);
             await dailyEntriesRepo.AddToTotals(day.Id, entry.Calories, entry.Protein ?? 0, entry.CarboHydrates ?? 0, entry.Fats ?? 0);            //keeps the day's stored totals up to date
+            FoodResponse? foodResponse = null;
+            if (entry.Food != null)
+            {
+                foodResponse = new FoodResponse
+                {
+                    Id = entry.Food.Id,
+                    Name = entry.Food.Name,
+                    Protein = entry.Food.Protein,
+                    Carbs = entry.Food.CarboHydrates,
+                    Fats = entry.Food.Fats,
+                    RefQuantity = entry.Food.RefQuantity,
+                    Calories = entry.Food.Calories
+                };
+            }
 
-            return true;
+            EntryResponse entryResponse = new EntryResponse()
+            {
+                Id = entry.Id,
+                Quantity = entry.Quantity,
+                Calories = entry.Calories,
+                Protein = entry.Protein,
+                Carbs = entry.CarboHydrates,
+                Fats = entry.Fats,
+                Food = foodResponse
+            };
+
+            UserResponse userResponse = new UserResponse { Id = user.Id, Name = user.Name, LastEntry = user.LastEntry , Rolls = user.Rolls};
+            EntryCreationResponse response = new EntryCreationResponse { Entry = entryResponse, User = userResponse }; 
+
+            if(user.LastEntry < DateOnly.FromDateTime(DateTime.Now)) { user.Rolls += 2; user.LastEntry = DateOnly.FromDateTime(DateTime.Now); response.AddedRolls = true; }
+            await userRepo.Save();
+
+
+            return response;
         }
 
         public async Task<bool> DeleteEntry(Guid user, Guid dailyEntriesId, Guid entryId)     //Deletes an entry, returns false if it isnt in that day of the user's journal

@@ -1,0 +1,76 @@
+﻿/* Title */
+.home-title {
+    text-align: center;
+    margin: 1rem 0 2.5rem;
+}
+
+
+/* 2 x 2 grid of cards */
+.home-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.home-card {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+    overflow: hidden;               /* keeps the image and the flash inside the rounded corners */
+    background: #1e1e28;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.25s ease-out;       /* smooths the grow / shrink on hover */
+}
+
+.home-card:hover {
+    transform: scale(1.3);
+    z-index: 2;                     /* the grown card is drawn above its neighbours */
+}
+
+
+/* Background image: 30% transparent, 20% on hover */
+.home-card-image {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    transition: opacity 0.25s ease-out;
+}
+
+.home-card:hover .home-card-image {
+    opacity: 0.8;
+}
+
+
+/* Text on top of the image */
+.home-card-text {
+    position: relative;             /* drawn above the absolute image */
+    color: white;
+    font-size: 1.75rem;
+    font-weight: bold;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9);      /* keeps the text readable over the image */
+}
+
+
+/* White flash when a card is clicked: 50% -> 100% -> 50% opacity */
+.home-card-flash {
+    position: absolute;
+    inset: 0;
+    background: white;
+    pointer-events: none;
+    animation: flash 0.3s ease-in-out;          /* same length as the Task.Delay in Home.razor.cs */
+}
+
+@keyframes flash {
+    0% { opacity: 0.5; }
+    50% { opacity: 1; }
+    100% { opacity: 0.5; }
+}

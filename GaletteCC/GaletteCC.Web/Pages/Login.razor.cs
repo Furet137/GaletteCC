@@ -12,6 +12,7 @@ namespace GaletteCC.Web.Pages
 
 
         [Inject] private AuthService auth { get; set; } = default!;
+        [Inject] private NavigationManager nav { get; set; } = default!;
 
 
         private async Task LoginClick()
@@ -21,7 +22,7 @@ namespace GaletteCC.Web.Pages
                 var response = await(auth.Login(name, password));
                 if (response)
                 {
-                    //go to home page or wtv 
+                    nav.NavigateTo("/home");
                 }
                 else
                 {
@@ -37,6 +38,11 @@ namespace GaletteCC.Web.Pages
             {
                 passwordLoginFailed = true;
             }
+        }
+
+        private void NavSignUp()
+        {
+            nav.NavigateTo("/signup");
         }
     }
 }

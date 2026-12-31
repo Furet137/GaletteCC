@@ -22,6 +22,9 @@ namespace GaletteCC.Web.Pages
         private Guid? selectedFoodId;
         private FoodResponse? food;
 
+
+        private string? toast;
+
         protected override async Task OnInitializedAsync()
         {
             await LoadJournal();
@@ -48,12 +51,13 @@ namespace GaletteCC.Web.Pages
             favorites = foods;
         }
 
-        private async Task AddDayToJournal()            //adds a day to the journal
+        private async Task<bool> AddDayToJournal()            //adds a day to the journal
         {
-            if(selectedDay == null) { await js.InvokeVoidAsync("alert", "please select a day"); return;  }
+            if(selectedDay == null) { await js.InvokeVoidAsync("alert", "please select a day"); return false;  }
             bool success = await journalService.CreateDailyEntries((DateOnly)(selectedDay));
-            if (!success) { await js.InvokeVoidAsync("alert", "failed to add a day to the journal please try again"); return; }
+            if (!success) { await js.InvokeVoidAsync("alert", "failed to add a day to the journal please try again"); return false; }
             await LoadJournal();
+            return true;
         }
 
 
@@ -65,10 +69,13 @@ namespace GaletteCC.Web.Pages
                 if(request.Calories == 0) { await js.InvokeVoidAsync("alert", "Please fill in the calorie ammount or select a food"); return; }
                 request.Quantity = 1;
             }
-            bool success = await journalService.CreateEntry(request);
-            if (!success) { await js.InvokeVoidAsync("alert", "Failed to create the entry please try again"); return; }
+            EntryCreationResponse? response = await journalService.CreateEntry(request);
+            if (response == null) { await js.InvokeVoidAsync("alert", "Failed to create the entry please try again"); return; }
+            day!.Entries.Add(response.Entry);
             await LoadJournal();
             await LoadDay(day!.Date);
+            if (response.AddedRolls) { Task toastTask = ShowToast("This is your first entry of the day!! Rolls have been added"); }
+
         }
 
         private async Task UpdateSelectedFood() //Updates the dropdown's selected food
@@ -113,10 +120,10 @@ namespace GaletteCC.Web.Pages
         private bool showEntryModal = false;
         private EntryResponse? selectedEntry;
 
-        private async Task SelectDay(DateOnly date)         //loads the clicked day and clears the selected entry
+        private async Task SelectDay(DailyEntriesResponse day)         //loads the clicked day and clears the selected entry
         {
             selectedEntry = null;
-            await LoadDay(date);
+            await LoadDay(day.Date);
         }
 
         private async Task OpenEntryModal()             //resets the form for the selected day and opens the modal
@@ -130,14 +137,24 @@ namespace GaletteCC.Web.Pages
 
         private async Task SubmitDay()
         {
-            await AddDayToJournal();
-            showDayModal = false;
+            bool success = await AddDayToJournal();
+            if (success) { showDayModal = false; }
         }
 
         private async Task SubmitEntry()
         {
             await CreateEntry();
             showEntryModal = false;
+        }
+
+
+        private async Task ShowToast(string message)
+        {
+            toast = message;
+            StateHasChanged();
+            await Task.Delay(5000);
+            toast = null;
+            StateHasChanged();
         }
     }
 }
