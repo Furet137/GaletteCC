@@ -3,185 +3,248 @@
 
 <PageTitle>Journal</PageTitle>
 
-<h3>Journal</h3>
+<!-- Side margins so the slide-in menu doesnt cover the content (see .page-margins in app.css) -->
+<div class="page-margins">
+    <h3>Journal</h3>
 
-<!-- Top: horizontal list of days + button to add a day -->
-<div class="day-strip mb-3">
+    <!-- Add a day, just above the scroller -->
+    <div class="text-center mb-2">
+        <button class="btn btn-success" title="Add a day" @onclick="OpenDayModal">+ Add a day</button>
+    </div>
+
+    <!-- Day scroller: drag sideways, the day in the center is the selected one (logic in the "Day scroller" section of Journal.razor.cs) -->
     @if (journal == null)
     {
-        <p class="text-muted">Loading...</p>
+        <p class="text-muted text-center">Loading...</p>
+    }
+    else if (sortedDays.Count == 0)
+    {
+        <p class="text-muted text-center">No days yet, add one to get started.</p>
     }
     else
     {
-        @foreach (DailyEntriesResponse d in journal.DailyEntries.OrderBy(day => day.Date))
-        {
-            <button class="btn day-button @(day != null && day.Id == d.Id ? "btn-primary" : "btn-outline-primary")" @onclick="() => SelectDay(d)">
-                <div class="fw-bold">@d.Date.ToString("MMM d")</div>
-                <small>@d.TotalCalories kcal</small>
-            </button>
-        }
-    }
-    <button class="btn btn-success day-button" title="Add a day" @onclick="() => showDayModal = true">+</button>
-</div>
-
-<div class="row">
-
-    <!-- Left: entries of the selected day -->
-    <div class="col-md-6">
-        @if (day == null)
-        {
-            <p class="text-muted">Select a day.</p>
-        }
-        else
-        {
-            <div class="entries list-group mb-2">
-                @foreach (EntryResponse entry in day.Entries)
+        <div class="day-scroller mb-3 @(dragging ? "dragging" : "")"
+             @onpointerdown="DragStart" @onpointermove="DragMove" @onpointerup="DragEnd" @onpointerleave="DragEnd">
+            <div class="day-strip" style="@DayStripStyle()">
+                @for (int i = 0; i < sortedDays.Count; i++)
                 {
-                    <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center @(selectedEntry == entry ? "active" : "")" @onclick="() => selectedEntry = entry">
-                        <div>
-                            @if (entry.Food != null)
-                            {
-                                <div class="fw-bold">@entry.Food.Name</div>
-                                <small>@entry.Quantity g</small>
-                            }
-                            else
-                            {
-                                <div class="fw-bold">Quick add</div>
-                            }
-                        </div>
-                        <div class="d-flex align-items-center">
-                            <span class="me-3">@entry.Calories kcal</span>
-                            <button class="btn btn-sm btn-outline-danger" title="Delete entry" @onclick="() => DeleteEntry(entry.Id)" @onclick:stopPropagation="true">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/></svg>
-                            </button>
+                    int index = i;
+                    DailyEntriesResponse d = sortedDays[index];
+                    <div class="day-item @(index == CenterIndex() ? "selected" : "")" style="@DayItemStyle(index)">
+                        <div class="day-box">
+                            <div class="fw-bold">@d.Date.ToString("MMM d")</div>
+                            <small>@d.TotalCalories kcal</small>
                         </div>
                     </div>
                 }
             </div>
-
-            <div class="d-flex justify-content-between align-items-center">
-                <div>
-                    <div class="fw-bold">Daily total: @day.TotalCalories kcal</div>
-                    <small class="text-muted">P @(day.TotalProtein ?? 0) g · C @(day.TotalCarbs ?? 0) g · F @(day.TotalFats ?? 0) g</small>
-                </div>
-                <button class="btn btn-success" title="Add an entry" @onclick="OpenEntryModal">+</button>
-            </div>
-        }
-    </div>
-
-    <!-- Right: details of the selected entry -->
-    <div class="col-md-6">
-        @if (selectedEntry != null)
-        {
-            <div class="card">
-                <div class="card-body">
-                    @if (selectedEntry.Food != null)
-                    {
-                        <h5 class="card-title">@selectedEntry.Food.Name</h5>
-                        <p class="mb-1">Quantity: @selectedEntry.Quantity g</p>
-                    }
-                    else
-                    {
-                        <h5 class="card-title">Quick add</h5>
-                    }
-                    <p class="mb-1">Total calories: <span class="fw-bold">@selectedEntry.Calories kcal</span></p>
-                    <p class="mb-0">Protein @(selectedEntry.Protein ?? 0) g · Carbs @(selectedEntry.Carbs ?? 0) g · Fats @(selectedEntry.Fats ?? 0) g</p>
-                </div>
-            </div>
-        }
-    </div>
-
-</div>
-
-
-<!-- Modal: add a day -->
-@if (showDayModal)
-{
-    <div class="modal-backdrop fade show"></div>
-    <div class="modal d-block" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered modal-sm">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">Add a day</h5>
-                    <button type="button" class="btn-close" @onclick="() => showDayModal = false"></button>
-                </div>
-                <div class="modal-body">
-                    <input type="date" class="form-control" @bind="selectedDay" />
-                </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" @onclick="() => showDayModal = false">Cancel</button>
-                    <button class="btn btn-primary" @onclick="SubmitDay">Add</button>
-                </div>
-            </div>
         </div>
-    </div>
-}
+    }
 
-<!-- Modal: add an entry -->
-@if (showEntryModal)
-{
-    <div class="modal-backdrop fade show"></div>
-    <div class="modal d-block" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title">New entry</h5>
-                    <button type="button" class="btn-close" @onclick="() => showEntryModal = false"></button>
-                </div>
-                <div class="modal-body">
+    <div class="row">
 
-                    <div class="mb-3">
-                        <label for="food" class="form-label">Food</label>
-                        <select id="food" class="form-select" @bind="selectedFoodId" @bind:after="UpdateSelectedFood">
-                            <option value="">Choose a food</option>
-                            @if (favorites != null)
-                            {
-                                @foreach (FoodResponse f in favorites)
+        <!-- Left: entries of the selected day -->
+        <div class="col-md-6">
+            @if (day == null)
+            {
+                <p class="text-muted">Select a day.</p>
+            }
+            else
+            {
+                <div class="entries list-group mb-2">
+                    @foreach (EntryResponse entry in day.Entries)
+                    {
+                        <div class="list-group-item list-group-item-action d-flex justify-content-between align-items-center @(selectedEntry == entry ? "active" : "")" @onclick="() => EntryClicked(entry)">
+                            <div>
+                                @if (entry.Food != null)
                                 {
-                                    <option value="@f.Id">@f.Name</option>
+                                    <div class="fw-bold">@entry.Food.Name</div>
+                                    <small>@entry.Quantity g</small>
                                 }
-                            }
-                        </select>
-                    </div>
-
-                    <div class="mb-3">
-                        <label for="quantity" class="form-label">Quantity (g)</label>
-                        <input id="quantity" type="number" class="form-control" @bind="request.Quantity" @bind:after="request.FillFromFood" />
-                    </div>
-
-                    <div class="row">
-                        <div class="col mb-3">
-                            <label for="calories" class="form-label">Calories</label>
-                            <input id="calories" type="number" class="form-control" @bind="request.Calories" @bind:after="RemoveSelectedFood" />
+                                else
+                                {
+                                    <div class="fw-bold">Quick add</div>
+                                }
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <span class="me-3">@entry.Calories kcal</span>
+                                <button class="btn btn-sm btn-outline-danger" title="Delete entry" @onclick="() => DeleteEntry(entry.Id)" @onclick:stopPropagation="true">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" fill="currentColor" viewBox="0 0 16 16"><path d="M5.5 5.5A.5.5 0 0 1 6 6v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m2.5 0a.5.5 0 0 1 .5.5v6a.5.5 0 0 1-1 0V6a.5.5 0 0 1 .5-.5m3 .5a.5.5 0 0 0-1 0v6a.5.5 0 0 0 1 0z"/><path d="M14.5 3a1 1 0 0 1-1 1H13v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V4h-.5a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1H6a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1h3.5a1 1 0 0 1 1 1zM4.118 4 4 4.059V13a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1V4.059L11.882 4zM2.5 3h11V2h-11z"/></svg>
+                                </button>
+                            </div>
+                            @if (flashingEntryId == entry.Id) { <div class="entry-flash"></div> }
                         </div>
-                        <div class="col mb-3">
-                            <label for="protein" class="form-label">Protein (g)</label>
-                            <input id="protein" type="number" class="form-control" @bind="request.Protein" @bind:after="RemoveSelectedFood" />
-                        </div>
-                        <div class="col mb-3">
-                            <label for="carbs" class="form-label">Carbs (g)</label>
-                            <input id="carbs" type="number" class="form-control" @bind="request.Carbs" @bind:after="RemoveSelectedFood" />
-                        </div>
-                        <div class="col mb-3">
-                            <label for="fats" class="form-label">Fats (g)</label>
-                            <input id="fats" type="number" class="form-control" @bind="request.Fats" @bind:after="RemoveSelectedFood" />
-                        </div>
-                    </div>
-
+                    }
                 </div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" @onclick="() => showEntryModal = false">Cancel</button>
-                    <button class="btn btn-primary" @onclick="SubmitEntry">Add</button>
+
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <div class="fw-bold">Daily total: @day.TotalCalories kcal</div>
+                        <small class="text-muted">P @(day.TotalProtein ?? 0) g · C @(day.TotalCarbs ?? 0) g · F @(day.TotalFats ?? 0) g</small>
+                    </div>
+                    <button class="btn btn-success" title="Add an entry" @onclick="OpenEntryModal">+</button>
+                </div>
+            }
+        </div>
+
+        <!-- Right: details of the selected entry -->
+        <div class="col-md-6">
+            @if (selectedEntry != null)
+            {
+                <div class="card">
+                    <div class="card-body">
+                        @if (selectedEntry.Food != null)
+                        {
+                            <h5 class="card-title">@selectedEntry.Food.Name</h5>
+                            <p class="mb-1">Quantity: @selectedEntry.Quantity g</p>
+                        }
+                        else
+                        {
+                            <h5 class="card-title">Quick add</h5>
+                        }
+                        <p class="mb-1">Total calories: <span class="fw-bold">@selectedEntry.Calories kcal</span></p>
+                        <p class="mb-0">Protein @(selectedEntry.Protein ?? 0) g · Carbs @(selectedEntry.Carbs ?? 0) g · Fats @(selectedEntry.Fats ?? 0) g</p>
+                    </div>
+                </div>
+            }
+        </div>
+
+    </div>
+
+
+    <!-- Modal: add a day -->
+    @if (showDayModal)
+    {
+        <div class="modal-backdrop fade show"></div>
+        <div class="modal d-block" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered modal-sm">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">Add a day</h5>
+                        <button type="button" class="btn-close" @onclick="() => showDayModal = false"></button>
+                    </div>
+                    <div class="modal-body">
+                        <!-- Calendar date picker (logic in the "Date picker" section of Journal.razor.cs) -->
+                        <div class="calendar">
+                            <div class="calendar-header">
+                                <button type="button" class="calendar-nav" title="Previous month" @onclick="PreviousMonth">&lsaquo;</button>
+                                <span class="calendar-title">@calendarMonth.ToString("MMMM yyyy")</span>
+                                <button type="button" class="calendar-nav" title="Next month" @onclick="NextMonth">&rsaquo;</button>
+                            </div>
+
+                            <div class="calendar-grid">
+                                @foreach (string weekday in weekdays)
+                                {
+                                    <div class="calendar-weekday">@weekday</div>
+                                }
+
+                                @foreach (DateOnly? cell in CalendarCells())
+                                {
+                                    @if (cell == null)
+                                    {
+                                        <div></div>
+                                    }
+                                    else
+                                    {
+                                        DateOnly date = cell.Value;
+                                        bool taken = DayAlreadyAdded(date);
+                                        <button type="button"
+                                                class="calendar-day @(selectedDay == date ? "selected" : "") @(date == Today() ? "today" : "")"
+                                                disabled="@taken" title="@(taken ? "Already in your journal" : "")"
+                                                @onclick="() => selectedDay = date">
+                                            @date.Day
+                                        </button>
+                                    }
+                                }
+                            </div>
+
+                            <div class="calendar-selected">
+                                @if (selectedDay == null)
+                                {
+                                    <span class="text-muted">Pick a day</span>
+                                }
+                                else
+                                {
+                                    <span>@selectedDay.Value.ToString("dddd, MMMM d")</span>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" @onclick="() => showDayModal = false">Cancel</button>
+                        <button class="btn btn-primary" @onclick="SubmitDay">Add</button>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
-}
+    }
 
-<!-- Toast: small message in the bottom right corner, shown by ShowToast() -->
-@if (toast != null)
-{
-    <div class="toast show position-fixed bottom-0 end-0 m-3 text-bg-dark" style="z-index: 1090">
-        <div class="toast-body">@toast</div>
-    </div>
-}
+    <!-- Modal: add an entry -->
+    @if (showEntryModal)
+    {
+        <div class="modal-backdrop fade show"></div>
+        <div class="modal d-block" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <h5 class="modal-title">New entry</h5>
+                        <button type="button" class="btn-close" @onclick="() => showEntryModal = false"></button>
+                    </div>
+                    <div class="modal-body">
+
+                        <div class="mb-3">
+                            <label for="food" class="form-label">Food</label>
+                            <select id="food" class="form-select" @bind="selectedFoodId" @bind:after="UpdateSelectedFood">
+                                <option value="">Choose a food</option>
+                                @if (favorites != null)
+                                {
+                                    @foreach (FoodResponse f in favorites)
+                                    {
+                                        <option value="@f.Id">@f.Name</option>
+                                    }
+                                }
+                            </select>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="quantity" class="form-label">Quantity (g)</label>
+                            <input id="quantity" type="number" class="form-control" @bind="request.Quantity" @bind:after="request.FillFromFood" />
+                        </div>
+
+                        <div class="row">
+                            <div class="col mb-3">
+                                <label for="calories" class="form-label">Calories</label>
+                                <input id="calories" type="number" class="form-control" @bind="request.Calories" @bind:after="RemoveSelectedFood" />
+                            </div>
+                            <div class="col mb-3">
+                                <label for="protein" class="form-label">Protein (g)</label>
+                                <input id="protein" type="number" class="form-control" @bind="request.Protein" @bind:after="RemoveSelectedFood" />
+                            </div>
+                            <div class="col mb-3">
+                                <label for="carbs" class="form-label">Carbs (g)</label>
+                                <input id="carbs" type="number" class="form-control" @bind="request.Carbs" @bind:after="RemoveSelectedFood" />
+                            </div>
+                            <div class="col mb-3">
+                                <label for="fats" class="form-label">Fats (g)</label>
+                                <input id="fats" type="number" class="form-control" @bind="request.Fats" @bind:after="RemoveSelectedFood" />
+                            </div>
+                        </div>
+
+                    </div>
+                    <div class="modal-footer">
+                        <button class="btn btn-secondary" @onclick="() => showEntryModal = false">Cancel</button>
+                        <button class="btn btn-primary" @onclick="SubmitEntry">Add</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Toast: small message in the bottom right corner, shown by ShowToast() -->
+    @if (toast != null)
+    {
+        <div class="toast show position-fixed bottom-0 end-0 m-3 text-bg-dark" style="z-index: 1090">
+            <div class="toast-body">@toast</div>
+        </div>
+    }
+</div>

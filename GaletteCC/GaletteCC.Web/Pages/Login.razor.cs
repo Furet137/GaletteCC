@@ -22,7 +22,7 @@ namespace GaletteCC.Web.Pages
                 var response = await(auth.Login(name, password));
                 if (response)
                 {
-                    nav.NavigateTo("/home");
+                    nav.NavigateTo("/");
                 }
                 else
                 {

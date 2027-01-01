@@ -17,7 +17,13 @@
             DailyEntries? day = await FindUserObject<DailyEntries>(userId, dailyEntriesId);
             if (day == null) { lg.LogInformation("Day not found in the user's journal"); return null; }
 
+            if (entryRequest.Food != null)          //with a food, its reference quantity and the entry's quantity both have to be above 0 (FillFromFood divides by RefQuantity)
+            {
+                if (entryRequest.Food.RefQuantity <= 0 || entryRequest.Quantity <= 0) { return null; }
+            }
             entryRequest.FillFromFood();            //does the cross product and fills for every macro and the calories, does nothing if food is null(macros and calories keep arbitrary values)
+            if (entryRequest.Calories <= 0) { return null; }     //Ensures entries are created with a valid calorie amount
+            if (entryRequest.Protein < 0 || entryRequest.Carbs < 0 || entryRequest.Fats < 0) { return null; }      //macros can be 0 but never negative
             Entry entry = entryRequest.ToEntry(day.Id);     //transforms dto to model
 
             await entryRepo.AddEntry(entry);

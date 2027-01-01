@@ -11,7 +11,33 @@
 }
 
 .cat-card {
+    position: relative;         /* reference point for the flash */
     text-align: center;
+    cursor: pointer;            /* clickable: opens the cat in the display modal */
+    border-radius: 12px;
+    padding: 0.5rem;
+    overflow: hidden;           /* keeps the flash inside the rounded corners */
+    transition: transform 0.25s ease-out;       /* same hover as the home cards */
+}
+
+.cat-card:hover {
+    transform: scale(1.3);
+    z-index: 2;                 /* the grown card is drawn above its neighbours */
+}
+
+/* Black flash when a card is clicked: 50% -> 80% -> 50% opacity, same as the home cards */
+.cat-card-flash {
+    position: absolute;
+    inset: 0;
+    background: black;
+    pointer-events: none;
+    animation: flash 0.3s ease-in-out;          /* same length as the Task.Delay in CatCardClicked */
+}
+
+@keyframes flash {
+    0% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.5; }
 }
 
 .cat-image {
@@ -190,4 +216,58 @@
 
 .result-name {
     margin: 0.25rem 0 0;
+}
+
+
+/* Display modal: the clicked cat shown bigger, no beams */
+.display-dialog {
+    max-width: 420px;
+}
+
+.display-content {
+    background: #14141c;
+    color: white;
+    align-items: center;
+    padding: 1.5rem;
+    animation: grow-in 0.3s ease-out;           /* grows out of nowhere from the center when it opens */
+}
+
+@keyframes grow-in {
+    from { transform: scale(0.00001); }
+    to { transform: scale(1); }
+}
+
+/* Closing: slides off to the right, then fades (same length as the Task.Delay in CloseDisplayCat) */
+.display-content.closing {
+    animation: slide-out 0.3s ease-in forwards;     /* forwards: stays at the last frame until Blazor removes it */
+}
+
+@keyframes slide-out {
+    0% { transform: translateX(0); opacity: 1; }
+    70% { transform: translateX(100vw); opacity: 1; }
+    100% { transform: translateX(100vw); opacity: 0; }
+}
+
+/* The dark backdrop fades out at the same time */
+.display-backdrop-closing {
+    animation: backdrop-out 0.3s ease-in forwards;
+}
+
+@keyframes backdrop-out {
+    to { opacity: 0; }
+}
+
+.display-image {
+    width: 260px;
+    height: 260px;
+    object-fit: contain;
+    margin-bottom: 0.75rem;
+}
+
+.display-image.locked {
+    filter: brightness(0);      /* not unlocked yet: black silhouette, same as the catalog */
+}
+
+.display-name {
+    margin: 0.25rem 0;
 }

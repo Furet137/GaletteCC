@@ -1,0 +1,27 @@
+/* Centers the box in the page, horizontally and vertically */
+.auth-page {
+    min-height: calc(100vh - 3.5rem - 2rem);     /* full screen minus the top bar and some spacing */
+    display: flex;
+    align-items: center;            /* vertical center */
+    justify-content: center;        /* horizontal center */
+}
+
+/* The form itself: fixed max width so the inputs dont stretch across the whole screen */
+.auth-box {
+    width: 100%;
+    max-width: 400px;
+}
+
+.auth-box h1 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+/* Main button takes the full width of the box so it lines up with the inputs */
+.auth-box .btn-primary {
+    width: 100%;
+}
+
+.auth-box p {
+    text-align: center;
+}

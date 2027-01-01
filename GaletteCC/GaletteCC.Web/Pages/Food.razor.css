@@ -1,0 +1,71 @@
+﻿/* 3 columns: cat images on each side, the food list in the middle */
+.food-layout {
+    display: grid;
+    grid-template-columns: 180px minmax(0, 1fr) 180px;
+    gap: 2rem;
+    align-items: stretch;           /* the side columns are as tall as the list column */
+}
+
+/* The two images spread out over the height of the list instead of sitting at the top */
+.food-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    gap: 3rem;
+    padding: 1.5rem 0;
+}
+
+.food-side img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 16px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* The list stays a readable width, centered in its column */
+.food-list {
+    width: 100%;
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* The list scrolls inside itself instead of making the whole page scroll */
+.food-list .list-group {
+    max-height: 60vh;
+    overflow-y: auto;
+    overflow-x: hidden;         /* no horizontal scrollbar when an item grows */
+    padding: 0.5rem;            /* room for a grown item so its edges arent cut */
+}
+
+/* Each food: 80% visible, grows a little and becomes fully visible on hover */
+.food-list .list-group-item {
+    opacity: 0.8;
+    transition: transform 0.2s ease-out, opacity 0.2s ease-out;
+}
+
+.food-list .list-group-item:hover {
+    opacity: 1;
+    transform: scale(1.03);
+    z-index: 2;                 /* the grown item is drawn above the others */
+}
+
+.add-food-button {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 1.4rem;
+    line-height: 1;
+}
+
+/* Narrow screens: no room for the images, the list takes the whole width */
+@media (max-width: 991.98px) {
+    .food-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .food-side {
+        display: none;
+    }
+}

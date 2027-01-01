@@ -1,54 +1,32 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">GaletteCC.Web</a>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    </div>
-</div>
+﻿<!-- Side menu: hidden off screen with a small strip peeking out, slides in on hover (see .sidebar in MainLayout.razor.css) -->
+<div class="nav-panel">
+    <div class="nav-brand">GaletteCC</div>
 
-<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
+    <nav class="nav-list">
+        <div class="nav-button" @onclick="() => NavClicked(1)">
+            <img class="nav-button-image" src="Images/Cats/HomeCat.png" alt="" />
+            <span class="nav-button-text">Home</span>
+            @if (flashingItem == 1) { <div class="nav-button-flash"></div> }
         </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="login">
-                <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> Login
-            </NavLink>
+        <div class="nav-button" @onclick="() => NavClicked(2)">
+            <img class="nav-button-image" src="Images/Cats/AuthentificationCat.png" alt="" />
+            <span class="nav-button-text">Login</span>
+            @if (flashingItem == 2) { <div class="nav-button-flash"></div> }
         </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="signup">
-                <span class="bi bi-person-fill-nav-menu" aria-hidden="true"></span> Sign Up
-            </NavLink>
+        <div class="nav-button" @onclick="() => NavClicked(3)">
+            <img class="nav-button-image" src="Images/Cats/RollCat.png" alt="" />
+            <span class="nav-button-text">Cats</span>
+            @if (flashingItem == 3) { <div class="nav-button-flash"></div> }
         </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="food">
-                <span class="bi bi-star-fill-nav-menu" aria-hidden="true"></span> Food
-            </NavLink>
+        <div class="nav-button" @onclick="() => NavClicked(4)">
+            <img class="nav-button-image" src="Images/Cats/JournalCat.png" alt="" />
+            <span class="nav-button-text">Journal</span>
+            @if (flashingItem == 4) { <div class="nav-button-flash"></div> }
         </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="journal">
-                <span class="bi bi-book-fill-nav-menu" aria-hidden="true"></span> Journal
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="cats">
-                <span class="bi bi-book-fill-nav-menu" aria-hidden="true"></span> Journal
-            </NavLink>
+        <div class="nav-button" @onclick="() => NavClicked(5)">
+            <img class="nav-button-image" src="Images/Cats/FoodCat.png" alt="" />
+            <span class="nav-button-text">Food</span>
+            @if (flashingItem == 5) { <div class="nav-button-flash"></div> }
         </div>
     </nav>
 </div>
-
-@code {
-    private bool collapseNavMenu = true;
-
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
-
-    private void ToggleNavMenu()
-    {
-        collapseNavMenu = !collapseNavMenu;
-    }
-}

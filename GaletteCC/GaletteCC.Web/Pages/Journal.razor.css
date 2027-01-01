@@ -1,20 +1,179 @@
-﻿.day-strip {
-    display: flex;
-    gap: 0.5rem;
-    overflow-x: auto;
-    padding-bottom: 0.5rem;
+﻿/* Day scroller: the window you drag in */
+.day-scroller {
+    position: relative;
+    height: 140px;
+    overflow: hidden;
+    cursor: grab;
+    user-select: none;          /* dragging doesnt select the text */
+    touch-action: none;         /* dragging on a touch screen doesnt scroll the page */
+    /* fades the days out towards the left and right edges */
+    -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
 }
 
-.day-button {
-    flex: 0 0 auto;
-    min-width: 5.5rem;
+.day-scroller.dragging {
+    cursor: grabbing;
+}
+
+/* The strip of days: starts in the middle of the scroller and gets moved left by scrollPos */
+.day-strip {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    will-change: transform;
+}
+
+/* One slot: its scale and opacity are set by DayItemStyle() */
+.day-item {
+    flex: 0 0 120px;            /* must match DayItemWidth in Journal.razor.cs */
+    width: 120px;
+    display: flex;
+    justify-content: center;
+}
+
+.day-box {
+    width: 100px;
+    height: 76px;
+    border-radius: 12px;
+    border: 2px solid #1b6ec2;
+    background: white;
+    color: #1b6ec2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* The day in the center */
+.day-item.selected .day-box {
+    background: #1b6ec2;
+    color: white;
 }
 
 .entries {
     max-height: 60vh;
     overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0.5rem; /* room for a grown entry so the scroll area doesnt cut its edges */
 }
 
+/* Entries: same hover + flash as the home cards, smaller grow because they are full width rows */
 .list-group-item {
     cursor: pointer;
+    overflow: hidden;           /* keeps the flash inside the entry */
+    transition: transform 0.25s ease-out;
+}
+
+.list-group-item:hover {
+    transform: scale(1.05);
+    z-index: 2;                 /* the grown entry is drawn above the others */
+}
+
+/* Blue flash when an entry is clicked: 50% -> 80% -> 50% opacity */
+.entry-flash {
+    position: absolute;
+    inset: 0;
+    background: #1b6ec2;
+    pointer-events: none;
+    animation: flash 0.3s ease-in-out;          /* same length as the Task.Delay in EntryClicked */
+}
+
+@keyframes flash {
+    0% { opacity: 0.5; }
+    50% { opacity: 0.8; }
+    100% { opacity: 0.5; }
+}
+
+
+/* Date picker in the "add a day" modal */
+.calendar {
+    user-select: none;
+}
+
+.calendar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.calendar-title {
+    font-weight: bold;
+}
+
+.calendar-nav {
+    width: 32px;
+    height: 32px;
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 1.4rem;
+    line-height: 1;
+    color: #1b6ec2;
+    transition: background 0.15s;
+}
+
+.calendar-nav:hover {
+    background: #e7f1fb;
+}
+
+/* 7 columns, one per weekday */
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.calendar-weekday {
+    text-align: center;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: #888;
+    padding-bottom: 0.25rem;
+}
+
+.calendar-day {
+    aspect-ratio: 1;            /* square, so the circle stays round */
+    border: none;
+    border-radius: 50%;
+    background: transparent;
+    font-size: 0.9rem;
+    transition: background 0.15s, transform 0.15s;
+}
+
+.calendar-day:hover:not(:disabled) {
+    background: #e7f1fb;
+    transform: scale(1.1);
+}
+
+/* Today: blue ring */
+.calendar-day.today {
+    box-shadow: inset 0 0 0 2px #1b6ec2;
+}
+
+/* The picked day: filled blue */
+.calendar-day.selected {
+    background: #1b6ec2;
+    color: white;
+}
+
+.calendar-day.selected:hover {
+    background: #1b6ec2;
+}
+
+/* Days already in the journal */
+.calendar-day:disabled {
+    color: #bbb;
+    text-decoration: line-through;
+    cursor: not-allowed;
+}
+
+.calendar-selected {
+    text-align: center;
+    margin-top: 0.75rem;
+    font-weight: 500;
 }

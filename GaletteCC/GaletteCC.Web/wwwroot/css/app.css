@@ -2,6 +2,52 @@ html, body {
     font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
 }
 
+/* Paw cursor everywhere, clickable things included. PawCursor32.png is a 32x32 copy of PawCursor.png
+   (browsers ignore cursor images bigger than 128x128). "16 3" is the hotspot: the pixel that clicks, top middle of the paw.
+   The path is relative to this file (wwwroot/css), hence the "../".
+   !important is needed because some pages set their own cursor (pointer, grab) on their elements */
+*, *::before, *::after {
+    cursor: url("../Images/Cats/PawCursor32.png") 16 3, auto !important;
+}
+
+/* Text boxes keep the normal text cursor so you can see where you're typing */
+input[type=text], input[type=number], input[type=password], input[type=email], textarea {
+    cursor: text !important;
+}
+
+/* Calico background for every page: soft orange and dark patches on a cream base, like a calico cat's fur.
+   Each radial-gradient is one patch: (size) at (position), colour up to ~60% then fading out.
+   The colours are see-through so text stays readable on top of them.
+   background-attachment: fixed keeps the patches in place when the page scrolls. */
+body {
+    background-color: #fbf6ee;
+    background-image:
+        radial-gradient(ellipse 22% 16% at 12% 18%, rgba(232, 145, 58, 0.35) 0 60%, transparent 72%),
+        radial-gradient(ellipse 14% 20% at 30% 70%, rgba(46, 42, 40, 0.22) 0 60%, transparent 72%),
+        radial-gradient(ellipse 18% 12% at 55% 25%, rgba(46, 42, 40, 0.2) 0 60%, transparent 72%),
+        radial-gradient(ellipse 25% 18% at 78% 60%, rgba(232, 145, 58, 0.32) 0 60%, transparent 72%),
+        radial-gradient(ellipse 12% 15% at 90% 15%, rgba(232, 145, 58, 0.3) 0 60%, transparent 72%),
+        radial-gradient(ellipse 16% 10% at 65% 90%, rgba(46, 42, 40, 0.2) 0 60%, transparent 72%),
+        radial-gradient(ellipse 20% 14% at 8% 88%, rgba(232, 145, 58, 0.3) 0 60%, transparent 72%),
+        radial-gradient(ellipse 10% 14% at 45% 50%, rgba(232, 145, 58, 0.22) 0 60%, transparent 72%);
+    background-attachment: fixed;
+}
+
+/* Side margins for the Food, Journal and Cats pages: the slide-in menu is 250px wide,
+   so the content starts after it and the right side gets the same space to stay centered */
+.page-margins {
+    margin-left: 220px;     /* + the page's own ~44px of padding = clears the 250px menu */
+    margin-right: 220px;
+}
+
+/* On narrow screens there isnt room for that, so the margins are dropped */
+@media (max-width: 900px) {
+    .page-margins {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}
+
 h1:focus {
     outline: none;
 }

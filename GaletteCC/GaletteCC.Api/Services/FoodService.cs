@@ -10,6 +10,8 @@
 
         public async Task<bool> AddFavoriteFood(Guid user, FoodRequest foodRequest)
         {
+            if (foodRequest.Calories <= 0 || foodRequest.RefQuantity <= 0) { return false; }
+            if (foodRequest.Protein < 0 || foodRequest.Carbs < 0 || foodRequest.Fats < 0) { return false; }
             Food f = new Food { Name = foodRequest.Name, Protein = foodRequest.Protein, CarboHydrates = foodRequest.Carbs, Fats = foodRequest.Fats, RefQuantity = foodRequest.RefQuantity, Calories = foodRequest.Calories, UserId = user};
 
 

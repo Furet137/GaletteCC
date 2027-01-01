@@ -3,6 +3,7 @@ using System.Net.Http.Headers;
 using Microsoft.JSInterop;
 using Microsoft.AspNetCore.Components;
 using GaletteCC.Web.Models;
+using Microsoft.Extensions.Logging.Abstractions;
 
 namespace GaletteCC.Web.Services
 {
@@ -13,6 +14,7 @@ namespace GaletteCC.Web.Services
         private UserResponse? user;         //cached logged in user, cleared on login/signup so it never holds the previous user
         public AuthService(HttpClient http, IJSRuntime js, NavigationManager nav, ILogger<AuthService> logger) : base(http, js, nav) { this.logger = logger; }
 
+        public event Func<Task>? UserChanged;
 
 
         public async Task<UserResponse?> GetUser()          //returns the cached user, or fetches it from the backend if it isnt loaded yet. null if something errors or unauthorized
@@ -23,6 +25,7 @@ namespace GaletteCC.Web.Services
             if (!response.IsSuccessStatusCode) { return null; }
 
             user = await response.Content.ReadFromJsonAsync<UserResponse>();
+            UserChanged?.Invoke();
             return user;
         }
 
@@ -74,6 +77,16 @@ namespace GaletteCC.Web.Services
             http.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
         }
 
+
+
+        public async Task<bool> Disconnect()            //disconnects a user
+        {
+            await js.InvokeVoidAsync("localStorage.removeItem", "token");
+            user = null;
+            http.DefaultRequestHeaders.Authorization = null;
+            UserChanged?.Invoke();
+            return true;
+        }
 
     }
 }

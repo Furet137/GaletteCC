@@ -2,96 +2,126 @@
 @using GaletteCC.Web.Models
 <PageTitle>Cats</PageTitle>
 
-<!-- Top: rolls left + roll button -->
-<div class="d-flex align-items-center gap-3 mb-4">
-    <h4 class="mb-0">
-        @if (user == null)
-        {
-            <span>Loading...</span>
-        }
-        else
-        {
-            <span>Rolls left: <span class="fw-bold">@user.Rolls</span></span>
-        }
-    </h4>
-    <button class="btn btn-primary btn-lg px-4" @onclick="OnRollClicked" disabled="@rolling">Roll</button>
-</div>
-
-<!-- Catalog, one section per rarity (cats with any other rarity are ignored) -->
-@for (int rarity = 1; rarity <= 4; rarity++)
-{
-    int r = rarity;
-    List<CatResponse> section = cats.Where(c => c.Rarity == r).ToList();
-
-    @if (section.Count > 0)
-    {
-        <h4 class="rarity-title" style="color: @GetColourFromRarity(r)">@GetNameFromRarity(r) <small class="chance">@GetSectionChance(r)</small></h4>
-
-        <div class="catalog mb-4">
-            @foreach (CatResponse cat in section)
+<!-- Side margins so the slide-in menu doesnt cover the content (see .page-margins in app.css) -->
+<div class="page-margins">
+    <!-- Top: rolls left + roll button -->
+    <div class="d-flex align-items-center gap-3 mb-4">
+        <h4 class="mb-0">
+            @if (user == null)
             {
-                bool locked = GrayOutImage(cat);
-                <div class="cat-card">
-                    <img src="@GetImage(cat)" alt="@cat.Name" class="cat-image @(locked ? "locked" : "")" />
-                    @if (!locked)
+                <span>Loading...</span>
+            }
+            else
+            {
+                <span>Rolls left: <span class="fw-bold">@user.Rolls</span></span>
+            }
+        </h4>
+        <button class="btn btn-primary btn-lg px-4" @onclick="OnRollClicked" disabled="@rolling">Roll</button>
+    </div>
+
+    <!-- Catalog, one section per rarity (cats with any other rarity are ignored) -->
+    @for (int rarity = 1; rarity <= 4; rarity++)
+    {
+        int r = rarity;
+        List<CatResponse> section = cats.Where(c => c.Rarity == r).ToList();
+
+        @if (section.Count > 0)
+        {
+            <h4 class="rarity-title" style="color: @GetColourFromRarity(r)">@GetNameFromRarity(r) <small class="chance">@GetSectionChance(r)</small></h4>
+
+            <div class="catalog mb-4">
+                @foreach (CatResponse cat in section)
+                {
+                    bool locked = GrayOutImage(cat);
+                    <div class="cat-card" @onclick="() => CatCardClicked(cat)">
+                        <img src="@GetImage(cat)" alt="@cat.Name" class="cat-image @(locked ? "locked" : "")" />
+                        @if (!locked)
+                        {
+                            <div class="fw-bold">@cat.Name</div>
+                            <small class="text-muted">Found: @unlocks[cat.Id].Found</small>
+                        }
+                        else
+                        {
+                            <div class="text-muted">???</div>
+                        }
+                        <small class="d-block text-muted">Chance: @GetCatChance(cat)</small>
+                        @if (flashingCatId == cat.Id) { <div class="cat-card-flash"></div> }
+                    </div>
+                }
+            </div>
+        }
+    }
+
+
+    <!-- Modal: rolling animation -->
+    @if (showRollModal)
+    {
+        <div class="modal-backdrop fade show"></div>
+        <div class="modal d-block" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered roll-dialog">
+                <div class="modal-content roll-content">
+                    <div class="reel-window">
+                        <div class="reel-strip" style="@ReelStripStyle()">
+                            @for (int i = 0; i < reel.Count; i++)
+                            {
+                                int index = i;
+                                CatResponse c = reel[index];
+                                <div class="reel-item" style="@ReelItemStyle(index)">
+                                    <div class="beams" style="--rarity: @GetColourFromRarity(c.Rarity)"></div>
+                                    <img src="@GetImage(c)" alt="@c.Name" class="@(GrayOutImage(c) ? "locked" : "")" />
+                                </div>
+                            }
+                        </div>
+                        <div class="reel-marker"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Modal: roll result -->
+    @if (showResultModal && RollResult != null)
+    {
+        <div class="modal-backdrop fade show"></div>
+        <div class="modal d-block" tabindex="-1">
+            <div class="modal-dialog modal-dialog-centered result-dialog">
+                <div class="modal-content result-content">
+                    <div class="result-stage" style="--rarity: @GetColourFromRarity(RollResult.Rarity); --beam-scale: @BeamScale(RollResult.Rarity)">
+                        <div class="result-glow"></div>
+                        <div class="beams result-beams"></div>
+                        <img class="result-image" src="@GetImage(RollResult)" alt="@RollResult.Name" />
+                    </div>
+                    <div class="rarity-title" style="color: @GetColourFromRarity(RollResult.Rarity)">@GetNameFromRarity(RollResult.Rarity)</div>
+                    <h3 class="result-name">@RollResult.Name</h3>
+                    <button class="btn btn-light mt-2" @onclick="CloseResult">Nice!</button>
+                </div>
+            </div>
+        </div>
+    }
+
+    <!-- Modal: clicked cat shown bigger. Name and found count are hidden (???) if the cat isnt unlocked yet -->
+    @if (DisplayCat != null)
+    {
+        bool displayLocked = GrayOutImage(DisplayCat);
+        <div class="modal-backdrop fade show @(closingDisplay ? "display-backdrop-closing" : "")"></div>
+        <div class="modal d-block" tabindex="-1" @onclick="CloseDisplayCat">
+            <div class="modal-dialog modal-dialog-centered display-dialog" @onclick:stopPropagation="true">
+                <div class="modal-content display-content @(closingDisplay ? "closing" : "")">
+                    <img class="display-image @(displayLocked ? "locked" : "")" src="@GetImage(DisplayCat)" alt="" />
+                    <div class="rarity-title" style="color: @GetColourFromRarity(DisplayCat.Rarity)">@GetNameFromRarity(DisplayCat.Rarity)</div>
+                    @if (!displayLocked)
                     {
-                        <div class="fw-bold">@cat.Name</div>
-                        <small class="text-muted">Found: @unlocks[cat.Id].Found</small>
+                        <h3 class="display-name">@DisplayCat.Name</h3>
+                        <div>Found: @unlocks[DisplayCat.Id].Found</div>
                     }
                     else
                     {
-                        <div class="text-muted">???</div>
+                        <h3 class="display-name">???</h3>
+                        <div>Found: ???</div>
                     }
-                    <small class="d-block text-muted">Chance: @GetCatChance(cat)</small>
+                    <button class="btn btn-light mt-3" @onclick="CloseDisplayCat">Close</button>
                 </div>
-            }
+            </div>
         </div>
     }
-}
-
-
-<!-- Modal: rolling animation -->
-@if (showRollModal)
-{
-    <div class="modal-backdrop fade show"></div>
-    <div class="modal d-block" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered roll-dialog">
-            <div class="modal-content roll-content">
-                <div class="reel-window">
-                    <div class="reel-strip" style="@ReelStripStyle()">
-                        @for (int i = 0; i < reel.Count; i++)
-                        {
-                            int index = i;
-                            CatResponse c = reel[index];
-                            <div class="reel-item" style="@ReelItemStyle(index)">
-                                <div class="beams" style="--rarity: @GetColourFromRarity(c.Rarity)"></div>
-                                <img src="@GetImage(c)" alt="@c.Name" class="@(GrayOutImage(c) ? "locked" : "")" />
-                            </div>
-                        }
-                    </div>
-                    <div class="reel-marker"></div>
-                </div>
-            </div>
-        </div>
-    </div>
-}
-
-<!-- Modal: roll result -->
-@if (showResultModal && RollResult != null)
-{
-    <div class="modal-backdrop fade show"></div>
-    <div class="modal d-block" tabindex="-1">
-        <div class="modal-dialog modal-dialog-centered result-dialog">
-            <div class="modal-content result-content">
-                <div class="result-stage" style="--rarity: @GetColourFromRarity(RollResult.Rarity); --beam-scale: @BeamScale(RollResult.Rarity)">
-                    <div class="result-glow"></div>
-                    <div class="beams result-beams"></div>
-                    <img class="result-image" src="@GetImage(RollResult)" alt="@RollResult.Name" />
-                </div>
-                <div class="rarity-title" style="color: @GetColourFromRarity(RollResult.Rarity)">@GetNameFromRarity(RollResult.Rarity)</div>
-                <h3 class="result-name">@RollResult.Name</h3>
-                <button class="btn btn-light mt-2" @onclick="CloseResult">Nice!</button>
-            </div>
-        </div>
-    </div>
-}
+</div>

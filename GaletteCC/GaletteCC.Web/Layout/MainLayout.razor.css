@@ -8,8 +8,25 @@ main {
     flex: 1;
 }
 
+/* Side menu: sits on top of the page, hidden to the left with only 12px of it peeking out.
+   It is 30px wider than the menu: that extra strip is invisible and is the "hover near it" zone */
 .sidebar {
-    background-image: linear-gradient(180deg, rgb(5, 39, 103) 0%, #3a0647 70%);
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;                       /* 250px menu + 30px invisible hover zone */
+    height: 100vh;
+    z-index: 1000;                      /* above the page, below Bootstrap modals (1050) */
+    transform: translateX(-238px);      /* 250 - 12: only 12px of the menu stays on screen */
+    transition: transform 0.3s ease-out;
+}
+
+.sidebar:hover {
+    transform: translateX(0);           /* slides fully on screen while the mouse is on it or in the zone */
+}
+
+main {
+    margin-left: 12px;                  /* leaves room for the strip that peeks out */
 }
 
 .top-row {
@@ -49,13 +66,6 @@ main {
 @media (min-width: 641px) {
     .page {
         flex-direction: row;
-    }
-
-    .sidebar {
-        width: 250px;
-        height: 100vh;
-        position: sticky;
-        top: 0;
     }
 
     .top-row {

@@ -13,7 +13,11 @@ namespace GaletteCC.Web.Pages
         private bool validName = true;
         private bool validRefQuantity = true;
         private bool validCalories = true;
+        private bool validProtein = true;
+        private bool validCarbs = true;
+        private bool validFats = true;
         private List<FoodResponse>? favorites;
+        private bool showFoodModal = false;
 
         [Inject] private FoodService foodService { get; set; } = default!;
         [Inject] private IJSRuntime JS { get; set; } = default!;
@@ -34,17 +38,33 @@ namespace GaletteCC.Web.Pages
             if (string.IsNullOrEmpty(food.Name)) { validName = false; return; }else { validName = true; }           //Fields verifications
             if(food.RefQuantity <= 0) {  validRefQuantity = false; return; } else { validRefQuantity = true; }
             if(food.Calories <= 0) { validCalories = false;return; } else { validCalories = true; }
+            if(food.Protein < 0) { validProtein = false; return; } else { validProtein = true; }          //macros can be 0 but never negative
+            if(food.Carbs < 0) { validCarbs = false; return; } else { validCarbs = true; }
+            if(food.Fats < 0) { validFats = false; return; } else { validFats = true; }
 
             bool success = await foodService.CreateFoodEntry(food);
             if (success)
             {
                 food = new FoodRequest();
+                showFoodModal = false;
                 await LoadFavorites();
             }
             else
             {
                 await JS.InvokeVoidAsync("alert", "Creation failed, please try again.");
             }
+        }
+
+        private void OpenFoodModal()                //opens the new food form empty, with no red fields left over from last time
+        {
+            food = new FoodRequest();
+            validName = true;
+            validRefQuantity = true;
+            validCalories = true;
+            validProtein = true;
+            validCarbs = true;
+            validFats = true;
+            showFoodModal = true;
         }
 
         private async Task DeleteFavorite(Guid foodId)              //Deletes a favorite

@@ -22,8 +22,7 @@ namespace GaletteCC.Web.Pages
                 var response = await (auth.SignUp(name, password));
                 if (response)
                 {
-                    //go to home page or wtv 
-                    Console.WriteLine("Successsss");
+                    nav.NavigateTo("/");
                 }
                 else
                 {

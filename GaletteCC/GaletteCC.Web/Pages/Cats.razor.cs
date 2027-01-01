@@ -21,6 +21,7 @@ namespace GaletteCC.Web.Pages
         private Dictionary<int, UserCatResponse> unlocks = new Dictionary<int, UserCatResponse>();
         private CatResponse? RollResult = new CatResponse();
 
+        private CatResponse? DisplayCat;
         protected override async Task OnInitializedAsync()
         {
             await LoadPage();
@@ -160,7 +161,30 @@ namespace GaletteCC.Web.Pages
             return true;
         }
 
+        private void SelectDisplayCat(CatResponse cat)
+        {
+            DisplayCat = cat;
+        }
 
+        private int? flashingCatId;             //which catalog card is playing the black flash, null when none
+        private bool closingDisplay = false;    //true while the display modal plays its slide out animation
+
+        private async Task CatCardClicked(CatResponse cat)      //plays the flash on the clicked card, then opens it in the display modal
+        {
+            flashingCatId = cat.Id;
+            await Task.Delay(300);                      //same length as the flash animation in Cats.razor.css
+            flashingCatId = null;
+            SelectDisplayCat(cat);
+        }
+
+        private async Task CloseDisplayCat()            //plays the slide out animation, then removes the modal so its ready for the next click
+        {
+            if (closingDisplay) { return; }             //already closing, ignore extra clicks
+            closingDisplay = true;
+            await Task.Delay(300);                      //same length as the slide-out animation in Cats.razor.css
+            DisplayCat = null;
+            closingDisplay = false;
+        }
 
         //Roll animation: a sideways reel of random cats that slows down and lands on the rolled cat, then the result modal
         private bool showRollModal = false;

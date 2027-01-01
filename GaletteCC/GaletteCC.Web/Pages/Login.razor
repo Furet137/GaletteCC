@@ -2,21 +2,26 @@
 
 <PageTitle>Login</PageTitle>
 
-<h1>Login</h1>
+<!-- Centers the form horizontally and vertically on the page -->
+<div class="auth-page">
+    <div class="auth-box">
+        <h1>Login</h1>
 
-<div class="mb-3">
-    <label for="name" class="form-label">Name</label>
-    <input id="name" name="name" type="text" class="form-control @(nameLoginFailed ? "is-invalid" : "")" placeholder="Enter your name" autocomplete="username" @bind="name"/>
+        <div class="mb-3">
+            <label for="name" class="form-label">Name</label>
+            <input id="name" name="name" type="text" class="form-control @(nameLoginFailed ? "is-invalid" : "")" placeholder="Enter your name" autocomplete="username" @bind="name"/>
+        </div>
+
+        <div class="mb-3">
+            <label for="password" class="form-label">Password</label>
+            <input id="password" name="password" type="password" class="form-control @(passwordLoginFailed ? "is-invalid" : "")" placeholder="Enter your password" autocomplete="current-password" @bind="password"/>
+        </div>
+
+        <button class="btn btn-primary" @onclick="LoginClick">Log in</button>
+
+        <p class="mt-4">
+            Don't have an account?
+            <button class="btn btn-link p-0 align-baseline" @onclick="NavSignUp">Sign up</button>
+        </p>
+    </div>
 </div>
-
-<div class="mb-3">
-    <label for="password" class="form-label">Password</label>
-    <input id="password" name="password" type="password" class="form-control @(passwordLoginFailed ? "is-invalid" : "")" placeholder="Enter your password" autocomplete="current-password" @bind="password"/>
-</div>
-
-<button class="btn btn-primary" @onclick="LoginClick">Log in</button>
-
-<p class="mt-4">
-    Don't have an account?
-    <button class="btn btn-link p-0 align-baseline" @onclick="NavSignUp">Sign up</button>
-</p>
